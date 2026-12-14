@@ -1,35 +1,28 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.6.6
-// Cabeçalho profissional
+// Versão 1.6.6.1
+// Correção estrutural e auditoria visual
 // ========================================
 
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.6.6");
-
+    console.log("GUARDA PATRULHA | Versão 1.6.6.1");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
     // ====================================
 
     const header = document.getElementById("header");
-
     const nav = document.getElementById("nav");
-
     const menuToggle = document.getElementById("menu-toggle");
-
     const navLinks = document.querySelectorAll(".nav-link");
-
     const sections = document.querySelectorAll("main section[id]");
-
     const mobileMedia = window.matchMedia("(max-width: 1024px)");
 
     let scrollScheduled = false;
-
 
     // ====================================
     // 02. ALTURA DINÂMICA DO CABEÇALHO
@@ -58,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     // ====================================
     // 03. ABRIR MENU MOBILE
     // ====================================
@@ -68,21 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!nav || !menuToggle || !mobileMedia.matches) return;
 
         nav.classList.add("open");
-
         menuToggle.classList.add("active");
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            "Fechar menu"
-        );
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Fechar menu");
 
     }
-
 
     // ====================================
     // 04. FECHAR MENU MOBILE
@@ -93,18 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!nav || !menuToggle) return;
 
         nav.classList.remove("open");
-
         menuToggle.classList.remove("active");
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            "Abrir menu"
-        );
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
 
         if (restoreFocus && mobileMedia.matches) {
 
@@ -113,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     }
-
 
     // ====================================
     // 05. BOTÃO DO MENU
@@ -139,7 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     // ====================================
     // 06. FECHAR AO CLICAR EM UM LINK
     // ====================================
@@ -158,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     // ====================================
     // 07. FECHAR AO CLICAR FORA
     // ====================================
@@ -170,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!nav.classList.contains("open")) return;
 
         const clickedInsideMenu = nav.contains(event.target);
-
         const clickedToggle = menuToggle.contains(event.target);
 
         if (!clickedInsideMenu && !clickedToggle) {
@@ -180,7 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     });
-
 
     // ====================================
     // 08. FECHAR COM A TECLA ESC
@@ -200,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     // ====================================
     // 09. EFEITO AO ROLAR A PÁGINA
     // ====================================
@@ -215,7 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
 
     // ====================================
     // 10. SEÇÃO ATIVA NO MENU
@@ -248,9 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Quando chegar ao final da página,
-        // destaca a seção de contato.
-
         const pageBottom =
             window.scrollY + window.innerHeight >=
             document.documentElement.scrollHeight - 10;
@@ -271,10 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (isActive) {
 
-                link.setAttribute(
-                    "aria-current",
-                    "location"
-                );
+                link.setAttribute("aria-current", "location");
 
             } else {
 
@@ -285,7 +247,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
-
 
     // ====================================
     // 11. CONTROLE DE ROLAGEM
@@ -300,7 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
         window.requestAnimationFrame(() => {
 
             updateHeaderScroll();
-
             updateActiveLink();
 
             scrollScheduled = false;
@@ -314,7 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
         handleScroll,
         { passive: true }
     );
-
 
     // ====================================
     // 12. REDIMENSIONAMENTO DA TELA
@@ -334,333 +293,298 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
     // ====================================
     // 13. ATUALIZAÇÃO AUTOMÁTICA DO ANO
     // ====================================
 
-    const currentYear = document.getElementById(
-        "current-year"
-    );
+    const currentYear = document.getElementById("current-year");
 
     if (currentYear) {
 
-        currentYear.textContent =
-            new Date().getFullYear();
+        currentYear.textContent = new Date().getFullYear();
 
     }
 
-
     // ====================================
-    // 14. INICIALIZAÇÃO
+    // 14. INICIALIZAÇÃO DO CABEÇALHO
     // ====================================
 
     updateHeaderScroll();
-
     updateActiveLink();
 
     console.log("Cabeçalho profissional carregado!");
-
     console.log("Menu mobile inicializado!");
-
     console.log("Navegação inteligente inicializada!");
 
-    console.log("Site carregado com sucesso!");
+    // ====================================
+    // 15. VERIFICAÇÃO DO BANNER PREMIUM
+    // ====================================
 
-});
+    const heroBanner = document.querySelector(".hero");
+    const heroBackground = document.querySelector(".hero-background");
 
-// ====================================
-// 15. VERIFICAÇÃO DO BANNER PREMIUM
-// ====================================
+    if (heroBanner && heroBackground) {
 
-const heroBanner = document.querySelector(".hero");
+        const backgroundImage =
+            getComputedStyle(heroBackground).backgroundImage;
 
-const heroBackground = document.querySelector(
-    ".hero-background"
-);
-
-if (heroBanner && heroBackground) {
-
-    const backgroundImage =
-        getComputedStyle(heroBackground)
-            .backgroundImage;
-
-    const imageMatch =
-        backgroundImage.match(
+        const imageMatch = backgroundImage.match(
             /url\(["']?(.*?)["']?\)/
         );
 
-    if (imageMatch) {
+        if (imageMatch) {
 
-        const bannerImage = new Image();
+            const bannerImage = new Image();
 
-        bannerImage.onload = () => {
+            bannerImage.onload = () => {
 
-            console.log(
-                "Fotografia do banner carregada!"
-            );
+                console.log("Fotografia do banner carregada!");
 
-        };
+            };
 
-        bannerImage.onerror = () => {
+            bannerImage.onerror = () => {
 
-            console.warn(
-                "Fotografia do banner não encontrada. " +
-                "Verifique assets/img/banner-principal.jpg"
-            );
+                console.warn(
+                    "Fotografia do banner não encontrada. " +
+                    "Verifique assets/img/banner-principal.webp"
+                );
 
-        };
+            };
 
-        bannerImage.src = imageMatch[1];
-
-    }
-
-    console.log(
-        "Banner principal premium inicializado!"
-    );
-
-}
-
-
-// ====================================
-// 16. VERIFICAÇÃO DA LOGO OFICIAL
-// ====================================
-
-const officialLogo = document.querySelector(
-    ".brand-logo"
-);
-
-if (officialLogo) {
-
-    function logoLoaded() {
-
-        console.log(
-            "Logo oficial carregada com sucesso!"
-        );
-
-    }
-
-    function logoError() {
-
-        console.warn(
-            "Logo oficial não encontrada. " +
-            "Verifique assets/img/logo-oficial.png"
-        );
-
-    }
-
-    if (officialLogo.complete) {
-
-        if (officialLogo.naturalWidth > 0) {
-
-            logoLoaded();
-
-        } else {
-
-            logoError();
+            bannerImage.src = imageMatch[1];
 
         }
 
-    } else {
+        console.log("Banner principal premium inicializado!");
 
-        officialLogo.addEventListener(
-            "load",
-            logoLoaded,
-            { once: true }
-        );
+    }
 
-        officialLogo.addEventListener(
-            "error",
-            logoError,
-            { once: true }
-        );
+    // ====================================
+    // 16. VERIFICAÇÃO DA LOGO OFICIAL
+    // ====================================
 
+    const officialLogo = document.querySelector(".brand-logo");
 
-        // ====================================
-        // 17. VERIFICAÇÃO DO FAVICON OFICIAL
-        // ====================================
+    if (officialLogo) {
 
-        const favicon = document.querySelector(
-            'link[rel="icon"]'
-        );
+        function logoLoaded() {
 
-        if (favicon) {
+            console.log("Logo oficial carregada com sucesso!");
 
-            const faviconImage = new Image();
+        }
 
-            faviconImage.onload = () => {
-
-                console.log(
-                    "Arquivo do favicon oficial carregado!"
-                );
-
-            };
-
-            faviconImage.onerror = () => {
-
-                console.warn(
-                    "Favicon não encontrado. " +
-                    "Verifique assets/img/logo-oficial.png"
-                );
-
-            };
-
-            faviconImage.src = favicon.href;
-
-        } else {
+        function logoError() {
 
             console.warn(
-                "Favicon não configurado no HTML."
+                "Logo oficial não encontrada. " +
+                "Verifique assets/img/logo-oficial.png"
             );
 
-            // ====================================
-            // 18. VERIFICAÇÃO DO RODAPÉ OFICIAL
-            // ====================================
+        }
 
-            const footerInstitutional =
-                document.querySelector(".footer-main");
+        if (officialLogo.complete) {
 
-            const footerOfficialLogo =
-                document.querySelector(".footer-logo");
+            if (officialLogo.naturalWidth > 0) {
 
-            if (footerInstitutional) {
+                logoLoaded();
 
-                console.log(
-                    "Rodapé institucional inicializado!"
-                );
+            } else {
+
+                logoError();
 
             }
 
-            if (footerOfficialLogo) {
+        } else {
 
-                function footerLogoLoaded() {
+            officialLogo.addEventListener(
+                "load",
+                logoLoaded,
+                { once: true }
+            );
 
-                    console.log(
-                        "Logo oficial do rodapé carregada!"
-                    );
+            officialLogo.addEventListener(
+                "error",
+                logoError,
+                { once: true }
+            );
 
-                }
+        }
 
-                function footerLogoError() {
+    }
 
-                    console.warn(
-                        "Erro ao carregar a logo do rodapé."
-                    );
+    // ====================================
+    // 17. VERIFICAÇÃO DO FAVICON
+    // ====================================
 
-                }
+    const favicon = document.querySelector('link[rel="icon"]');
 
-                if (footerOfficialLogo.complete) {
+    if (favicon) {
 
-                    if (footerOfficialLogo.naturalWidth > 0) {
+        const faviconImage = new Image();
 
-                        footerLogoLoaded();
+        faviconImage.onload = () => {
 
-                    } else {
+            console.log("Arquivo do favicon oficial carregado!");
 
-                        footerLogoError();
+        };
 
-                    }
+        faviconImage.onerror = () => {
 
-                } else {
+            console.warn(
+                "Favicon não encontrado. " +
+                "Verifique assets/img/logo-oficial.png"
+            );
 
-                    footerOfficialLogo.addEventListener(
-                        "load",
-                        footerLogoLoaded,
-                        { once: true }
-                    );
+        };
 
-                    footerOfficialLogo.addEventListener(
-                        "error",
-                        footerLogoError,
-                        { once: true }
-                    );
+        faviconImage.src = favicon.href;
 
+    } else {
 
-                    // ====================================
-                    // 19. APRESENTAÇÃO INSTITUCIONAL
-                    // ====================================
+        console.warn("Favicon não configurado no HTML.");
 
-                    const institutionalSection =
-                        document.querySelector("#sobre");
+    }
 
-                    const institutionalPhoto =
-                        document.querySelector(".about-photo");
+    // ====================================
+    // 18. VERIFICAÇÃO DO RODAPÉ OFICIAL
+    // ====================================
 
-                    if (institutionalSection) {
+    const footerInstitutional =
+        document.querySelector(".footer-main");
 
-                        console.log(
-                            "Apresentação institucional inicializada!"
-                        );
+    const footerOfficialLogo =
+        document.querySelector(".footer-logo");
 
-                    }
+    if (footerInstitutional) {
 
-                    if (institutionalPhoto) {
+        console.log("Rodapé institucional inicializado!");
 
-                        function institutionalPhotoLoaded() {
+    }
 
-                            console.log(
-                                "Fotografia institucional carregada!"
-                            );
+    if (footerOfficialLogo) {
 
-                            console.log(
-                                "Dimensões da fotografia:",
-                                institutionalPhoto.naturalWidth +
-                                " x " +
-                                institutionalPhoto.naturalHeight
-                            );
+        function footerLogoLoaded() {
 
-                        }
+            console.log("Logo oficial do rodapé carregada!");
 
-                        function institutionalPhotoError() {
+        }
 
-                            console.warn(
-                                "Fotografia institucional não encontrada. " +
-                                "Verifique assets/img/foto-institucional.jpg"
-                            );
+        function footerLogoError() {
 
-                        }
+            console.warn("Erro ao carregar a logo do rodapé.");
 
-                        if (institutionalPhoto.complete) {
+        }
 
-                            if (institutionalPhoto.naturalWidth > 0) {
+        if (footerOfficialLogo.complete) {
 
-                                institutionalPhotoLoaded();
+            if (footerOfficialLogo.naturalWidth > 0) {
 
-                            } else {
+                footerLogoLoaded();
 
-                                institutionalPhotoError();
+            } else {
 
-                            }
+                footerLogoError();
 
-                        } else {
+            }
 
-                            institutionalPhoto.addEventListener(
-                                "load",
-                                institutionalPhotoLoaded,
-                                { once: true }
-                            );
+        } else {
 
-                            institutionalPhoto.addEventListener(
-                                "error",
-                                institutionalPhotoError,
-                                { once: true }
-                            );
+            footerOfficialLogo.addEventListener(
+                "load",
+                footerLogoLoaded,
+                { once: true }
+            );
 
-                        }
+            footerOfficialLogo.addEventListener(
+                "error",
+                footerLogoError,
+                { once: true }
+            );
 
-                    }
+        }
 
-                    const institutionalFeatures =
-                        document.querySelectorAll(".about-feature");
+    }
 
-                    console.log(
-                        "Diferenciais institucionais:",
-                        institutionalFeatures.length
-                    );
-                    
+    // ====================================
+    // 19. APRESENTAÇÃO INSTITUCIONAL
+    // ====================================
+
+    const institutionalSection =
+        document.querySelector("#sobre");
+
+    const institutionalPhoto =
+        document.querySelector(".about-photo");
+
+    if (institutionalSection) {
+
+        console.log("Apresentação institucional inicializada!");
+
+    }
+
+    if (institutionalPhoto) {
+
+        function institutionalPhotoLoaded() {
+
+            console.log("Fotografia institucional carregada!");
+
+            console.log(
+                "Dimensões da fotografia:",
+                institutionalPhoto.naturalWidth +
+                " x " +
+                institutionalPhoto.naturalHeight
+            );
+
+        }
+
+        function institutionalPhotoError() {
+
+            console.warn(
+                "Fotografia institucional não encontrada. " +
+                "Verifique assets/img/foto-institucional.webp ou .jpg"
+            );
+
+        }
+
+        if (institutionalPhoto.complete) {
+
+            if (institutionalPhoto.naturalWidth > 0) {
+
+                institutionalPhotoLoaded();
+
+            } else {
+
+                institutionalPhotoError();
+
+            }
+
+        } else {
+
+            institutionalPhoto.addEventListener(
+                "load",
+                institutionalPhotoLoaded,
+                { once: true }
+            );
+
+            institutionalPhoto.addEventListener(
+                "error",
+                institutionalPhotoError,
+                { once: true }
+            );
+
+        }
+
+    }
+
+    const institutionalFeatures =
+        document.querySelectorAll(".about-feature");
+
+    console.log(
+        "Diferenciais institucionais:",
+        institutionalFeatures.length
+    );
+
     // ====================================
     // 20. AUDITORIA DAS IMAGENS OTIMIZADAS
-    // Versão 1.6.5
     // ====================================
 
     function auditOptimizedImages() {
@@ -680,14 +604,10 @@ if (officialLogo) {
             "GUARDA PATRULHA | Auditoria de imagens"
         );
 
-        // Verificação do banner
-
         if (optimizedBanner) {
 
             const background =
-                getComputedStyle(
-                    optimizedBanner
-                ).backgroundImage;
+                getComputedStyle(optimizedBanner).backgroundImage;
 
             console.log(
                 "Banner utiliza WebP:",
@@ -695,8 +615,6 @@ if (officialLogo) {
             );
 
         }
-
-        // Verificação da fotografia institucional
 
         if (optimizedInstitutional) {
 
@@ -721,15 +639,11 @@ if (officialLogo) {
 
         }
 
-        // Verificação do pré-carregamento
-
         console.log(
             "Pré-carregamento do banner:",
             Boolean(
                 bannerPreload &&
-                bannerPreload.href.includes(
-                    "banner-principal.webp"
-                )
+                bannerPreload.href.includes("banner-principal.webp")
             )
         );
 
@@ -743,14 +657,9 @@ if (officialLogo) {
         { once: true }
     );
 
-    // Auditoria após carregar a foto institucional
+    if (institutionalPhoto) {
 
-    const auditInstitutionalPhoto =
-        document.querySelector(".about-photo");
-
-    if (auditInstitutionalPhoto) {
-
-        auditInstitutionalPhoto.addEventListener(
+        institutionalPhoto.addEventListener(
             "load",
             auditOptimizedImages,
             { once: true }
@@ -758,13 +667,10 @@ if (officialLogo) {
 
     }
 
-    console.log(
-        "Auditoria de imagens inicializada!"
-    );
-                    
+    console.log("Auditoria de imagens inicializada!");
+
     // ====================================
     // 21. AUDITORIA VISUAL E RESPONSIVIDADE
-    // Versão 1.6.6
     // ====================================
 
     function auditSiteVisual() {
@@ -778,17 +684,20 @@ if (officialLogo) {
         function addResult(name, approved) {
 
             results.push({
+
                 teste: name,
+
                 resultado: approved
                     ? "APROVADO"
                     : "REVISAR",
+
                 approved: approved
+
             });
 
         }
 
-
-        // 21.1 Elementos principais
+        // 21.1 ELEMENTOS PRINCIPAIS
 
         const requiredElements = [
 
@@ -816,18 +725,14 @@ if (officialLogo) {
 
         });
 
-
-        // 21.2 Diferenciais institucionais
+        // 21.2 DIFERENCIAIS INSTITUCIONAIS
 
         addResult(
             "Quatro diferenciais institucionais",
-            document.querySelectorAll(
-                ".about-feature"
-            ).length === 4
+            document.querySelectorAll(".about-feature").length === 4
         );
 
-
-        // 21.3 Imagens carregadas
+        // 21.3 IMAGENS CARREGADAS
 
         const allImages = [
             ...document.querySelectorAll("img")
@@ -865,23 +770,17 @@ if (officialLogo) {
 
         }
 
-
-        // 21.4 Textos alternativos
+        // 21.4 TEXTOS ALTERNATIVOS
 
         addResult(
             "Todas as imagens possuem atributo alt",
-            allImages.every(img =>
-                img.hasAttribute("alt")
-            )
+            allImages.every(img => img.hasAttribute("alt"))
         );
 
-
-        // 21.5 IDs duplicados
+        // 21.5 IDS DUPLICADOS
 
         const allIds = [
-
             ...document.querySelectorAll("[id]")
-
         ].map(element => element.id);
 
         const duplicateIds = allIds.filter(
@@ -905,13 +804,10 @@ if (officialLogo) {
 
         }
 
-
-        // 21.6 Links internos
+        // 21.6 LINKS INTERNOS
 
         const internalLinks = [
-
             ...document.querySelectorAll('a[href^="#"]')
-
         ];
 
         const invalidLinks = internalLinks.filter(link => {
@@ -940,8 +836,7 @@ if (officialLogo) {
 
         }
 
-
-        // 21.7 Rolagem horizontal
+        // 21.7 ROLAGEM HORIZONTAL
 
         const viewportWidth =
             document.documentElement.clientWidth;
@@ -954,16 +849,13 @@ if (officialLogo) {
             pageWidth <= viewportWidth + 1
         );
 
+        // 21.8 IMAGENS WEBP
 
-        // 21.8 Imagens WebP
+        const banner =
+            document.querySelector(".hero-background");
 
-        const banner = document.querySelector(
-            ".hero-background"
-        );
-
-        const institutional = document.querySelector(
-            ".about-photo"
-        );
+        const institutional =
+            document.querySelector(".about-photo");
 
         addResult(
             "Banner utiliza WebP",
@@ -982,8 +874,7 @@ if (officialLogo) {
             )
         );
 
-
-        // 21.9 Resultado final
+        // 21.9 RESULTADO FINAL
 
         const approved = results.filter(
 
@@ -992,10 +883,14 @@ if (officialLogo) {
         ).length;
 
         console.table(
+
             results.map(({ teste, resultado }) => ({
+
                 teste,
                 resultado
+
             }))
+
         );
 
         console.log(
@@ -1016,20 +911,20 @@ if (officialLogo) {
         console.groupEnd();
 
         return {
+
             approved,
             total: results.length,
             results
+
         };
 
     }
 
-
-    // Disponibilizar auditoria no console
+    // ====================================
+    // 22. DISPONIBILIZAR AUDITORIAS
+    // ====================================
 
     window.auditGuardaPatrulha = auditSiteVisual;
-
-
-    // Executar após carregamento inicial
 
     if (document.readyState === "complete") {
 
@@ -1045,21 +940,21 @@ if (officialLogo) {
 
     }
 
+    console.log("Auditoria visual inicializada!");
+
+    // ====================================
+    // 23. FINALIZAÇÃO
+    // ====================================
+
+    console.log("Site carregado com sucesso!");
+
     console.log(
-        "Auditoria visual inicializada!"
+        "GUARDA PATRULHA | Inicialização concluída!"
     );
-        
-                    
 
+});
 
-                }
-
-            }
-
-
-        }
-
-
-    }
-
-}
+// ========================================
+// FIM DO SCRIPT
+// GUARDA PATRULHA | Versão 1.6.6.1
+// ========================================

@@ -4197,3 +4197,44 @@ html {
     }
 
 }
+
+/* =========================================
+   23. OTIMIZAÇÃO DAS IMAGENS
+   Versão 1.6.5
+========================================= */
+
+.hero-background {
+    background-image: url(
+        "../assets/img/banner-principal.webp"
+    );
+}
+
+.about-image picture {
+    display: block;
+    width: 100%;
+}
+
+.about .about-image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+}
+
+.about-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.about-image:hover .about-photo {
+    transform: none;
+}
+
+.brand-logo,
+.footer-logo,
+.about-photo-caption img {
+    object-fit: contain;
+    flex-shrink: 0;
+}

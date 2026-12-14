@@ -4238,3 +4238,187 @@ html {
     object-fit: contain;
     flex-shrink: 0;
 }
+
+
+/* =========================================
+   24. REVISÃO VISUAL E RESPONSIVIDADE
+   Versão 1.6.6
+========================================= */
+
+
+/* 24.1 PROTEÇÃO DOS ELEMENTOS */
+
+.about-content,
+.about-visual,
+.footer-brand,
+.footer-column,
+.hero-content {
+    min-width: 0;
+}
+
+.about-feature > div:last-child {
+    min-width: 0;
+}
+
+.about-feature h3,
+.about-feature p,
+.footer-contact-link span {
+    overflow-wrap: anywhere;
+}
+
+
+/* 24.2 PRESERVAÇÃO DAS IMAGENS */
+
+.brand-logo,
+.footer-logo,
+.about-photo-caption img {
+    object-fit: contain;
+}
+
+.about-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.about .about-image {
+    aspect-ratio: auto;
+    height: auto;
+}
+
+
+/* 24.3 ACESSIBILIDADE DOS BOTÕES */
+
+.btn:focus-visible,
+.brand:focus-visible,
+.footer-brand-link:focus-visible,
+.menu-toggle:focus-visible,
+.nav-link:focus-visible,
+.footer-links a:focus-visible {
+    outline: 2px solid #e5e7eb;
+    outline-offset: 4px;
+}
+
+
+/* 24.4 TABLETS */
+
+@media (max-width: 1024px) {
+
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-visual {
+        width: 100%;
+        max-width: 700px;
+        margin-inline: auto;
+    }
+
+}
+
+
+/* 24.5 CELULARES */
+
+@media (max-width: 600px) {
+
+    .hero-buttons,
+    .about-actions {
+        width: 100%;
+    }
+
+    .hero-buttons .btn,
+    .about-actions .btn {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .about-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-contact-link {
+        min-height: 44px;
+    }
+
+}
+
+
+/* 24.6 TELAS MUITO PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .about-feature-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .about-photo-caption {
+        gap: 8px;
+    }
+
+    .about-photo-caption strong {
+        font-size: 1.1rem;
+    }
+
+    .about-availability {
+        padding: 10px 14px;
+    }
+
+}
+
+
+/* 24.7 DISPOSITIVOS SEM HOVER */
+
+@media (hover: none) {
+
+    .brand:hover .brand-symbol,
+    .footer-brand-link:hover .footer-logo,
+    .about-feature:hover,
+    .about-image:hover .about-photo {
+        transform: none;
+    }
+
+}
+
+
+/* 24.8 ACESSIBILIDADE DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-background,
+    .hero-title-line,
+    .hero-scroll,
+    .hero-scroll svg,
+    .status-dot {
+        animation: none !important;
+    }
+
+    .brand-logo,
+    .footer-logo,
+    .about-photo,
+    .about-feature {
+        transition: none !important;
+    }
+
+}
+
+
+/* =========================================
+   FIM DA REVISÃO VISUAL
+   GUARDA PATRULHA | 1.6.6
+========================================= */
+

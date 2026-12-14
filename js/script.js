@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.6.4
+// Versão 1.6.5
 // Cabeçalho profissional
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.6.4");
+    console.log("GUARDA PATRULHA | Versão 1.6.5");
 
 
     // ====================================
@@ -657,6 +657,111 @@ if (officialLogo) {
                         "Diferenciais institucionais:",
                         institutionalFeatures.length
                     );
+                    
+    // ====================================
+    // 20. AUDITORIA DAS IMAGENS OTIMIZADAS
+    // Versão 1.6.5
+    // ====================================
+
+    function auditOptimizedImages() {
+
+        const optimizedBanner =
+            document.querySelector(".hero-background");
+
+        const optimizedInstitutional =
+            document.querySelector(".about-photo");
+
+        const bannerPreload =
+            document.querySelector(
+                'link[rel="preload"][as="image"]'
+            );
+
+        console.group(
+            "GUARDA PATRULHA | Auditoria de imagens"
+        );
+
+        // Verificação do banner
+
+        if (optimizedBanner) {
+
+            const background =
+                getComputedStyle(
+                    optimizedBanner
+                ).backgroundImage;
+
+            console.log(
+                "Banner utiliza WebP:",
+                background.includes(".webp")
+            );
+
+        }
+
+        // Verificação da fotografia institucional
+
+        if (optimizedInstitutional) {
+
+            const currentImage =
+                optimizedInstitutional.currentSrc;
+
+            console.log(
+                "Fotografia institucional utiliza WebP:",
+                currentImage.includes(".webp")
+            );
+
+            console.log(
+                "Fotografia institucional carregada:",
+                optimizedInstitutional.complete &&
+                optimizedInstitutional.naturalWidth > 0
+            );
+
+            console.log(
+                "Carregamento lazy:",
+                optimizedInstitutional.loading === "lazy"
+            );
+
+        }
+
+        // Verificação do pré-carregamento
+
+        console.log(
+            "Pré-carregamento do banner:",
+            Boolean(
+                bannerPreload &&
+                bannerPreload.href.includes(
+                    "banner-principal.webp"
+                )
+            )
+        );
+
+        console.groupEnd();
+
+    }
+
+    window.addEventListener(
+        "load",
+        auditOptimizedImages,
+        { once: true }
+    );
+
+    // Auditoria após carregar a foto institucional
+
+    const auditInstitutionalPhoto =
+        document.querySelector(".about-photo");
+
+    if (auditInstitutionalPhoto) {
+
+        auditInstitutionalPhoto.addEventListener(
+            "load",
+            auditOptimizedImages,
+            { once: true }
+        );
+
+    }
+
+    console.log(
+        "Auditoria de imagens inicializada!"
+    );
+                    
 
 
                 }

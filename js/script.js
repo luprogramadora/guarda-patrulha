@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.6.5
+// Versão 1.6.6
 // Cabeçalho profissional
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.6.5");
+    console.log("GUARDA PATRULHA | Versão 1.6.6");
 
 
     // ====================================
@@ -761,6 +761,294 @@ if (officialLogo) {
     console.log(
         "Auditoria de imagens inicializada!"
     );
+                    
+    // ====================================
+    // 21. AUDITORIA VISUAL E RESPONSIVIDADE
+    // Versão 1.6.6
+    // ====================================
+
+    function auditSiteVisual() {
+
+        console.group(
+            "GUARDA PATRULHA | Auditoria visual"
+        );
+
+        const results = [];
+
+        function addResult(name, approved) {
+
+            results.push({
+                teste: name,
+                resultado: approved
+                    ? "APROVADO"
+                    : "REVISAR",
+                approved: approved
+            });
+
+        }
+
+
+        // 21.1 Elementos principais
+
+        const requiredElements = [
+
+            ["Cabeçalho", "#header"],
+            ["Logo do cabeçalho", ".brand-logo"],
+            ["Menu principal", "#nav"],
+            ["Botão menu mobile", "#menu-toggle"],
+            ["Banner principal", "#inicio"],
+            ["Fotografia do banner", ".hero-background"],
+            ["Seção Sobre nós", "#sobre"],
+            ["Fotografia institucional", ".about-photo"],
+            ["Diferenciais institucionais", ".about-features"],
+            ["Rodapé institucional", "#footer"],
+            ["Logo do rodapé", ".footer-logo"],
+            ["Favicon", 'link[rel="icon"]']
+
+        ];
+
+        requiredElements.forEach(([name, selector]) => {
+
+            addResult(
+                name,
+                Boolean(document.querySelector(selector))
+            );
+
+        });
+
+
+        // 21.2 Diferenciais institucionais
+
+        addResult(
+            "Quatro diferenciais institucionais",
+            document.querySelectorAll(
+                ".about-feature"
+            ).length === 4
+        );
+
+
+        // 21.3 Imagens carregadas
+
+        const allImages = [
+            ...document.querySelectorAll("img")
+        ];
+
+        const brokenImages = allImages.filter(img =>
+
+            img.complete &&
+            img.naturalWidth === 0
+
+        );
+
+        const pendingImages = allImages.filter(img =>
+
+            !img.complete
+
+        );
+
+        addResult(
+            "Nenhuma imagem com falha detectada",
+            brokenImages.length === 0
+        );
+
+        console.log(
+            "Imagens aguardando carregamento:",
+            pendingImages.length
+        );
+
+        if (brokenImages.length > 0) {
+
+            console.warn(
+                "Imagens com falha:",
+                brokenImages
+            );
+
+        }
+
+
+        // 21.4 Textos alternativos
+
+        addResult(
+            "Todas as imagens possuem atributo alt",
+            allImages.every(img =>
+                img.hasAttribute("alt")
+            )
+        );
+
+
+        // 21.5 IDs duplicados
+
+        const allIds = [
+
+            ...document.querySelectorAll("[id]")
+
+        ].map(element => element.id);
+
+        const duplicateIds = allIds.filter(
+
+            (id, index) =>
+                allIds.indexOf(id) !== index
+
+        );
+
+        addResult(
+            "Nenhum ID duplicado",
+            duplicateIds.length === 0
+        );
+
+        if (duplicateIds.length > 0) {
+
+            console.warn(
+                "IDs duplicados:",
+                [...new Set(duplicateIds)]
+            );
+
+        }
+
+
+        // 21.6 Links internos
+
+        const internalLinks = [
+
+            ...document.querySelectorAll('a[href^="#"]')
+
+        ];
+
+        const invalidLinks = internalLinks.filter(link => {
+
+            const target = link.getAttribute("href");
+
+            if (target === "#") return false;
+
+            return !document.getElementById(
+                target.substring(1)
+            );
+
+        });
+
+        addResult(
+            "Links internos possuem destinos válidos",
+            invalidLinks.length === 0
+        );
+
+        if (invalidLinks.length > 0) {
+
+            console.warn(
+                "Links internos inválidos:",
+                invalidLinks
+            );
+
+        }
+
+
+        // 21.7 Rolagem horizontal
+
+        const viewportWidth =
+            document.documentElement.clientWidth;
+
+        const pageWidth =
+            document.documentElement.scrollWidth;
+
+        addResult(
+            "Nenhuma rolagem horizontal",
+            pageWidth <= viewportWidth + 1
+        );
+
+
+        // 21.8 Imagens WebP
+
+        const banner = document.querySelector(
+            ".hero-background"
+        );
+
+        const institutional = document.querySelector(
+            ".about-photo"
+        );
+
+        addResult(
+            "Banner utiliza WebP",
+            Boolean(
+                banner &&
+                getComputedStyle(banner)
+                    .backgroundImage.includes(".webp")
+            )
+        );
+
+        addResult(
+            "Fotografia institucional utiliza WebP",
+            Boolean(
+                institutional &&
+                institutional.currentSrc.includes(".webp")
+            )
+        );
+
+
+        // 21.9 Resultado final
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+        console.table(
+            results.map(({ teste, resultado }) => ({
+                teste,
+                resultado
+            }))
+        );
+
+        console.log(
+            "Largura da tela:",
+            viewportWidth + "px"
+        );
+
+        console.log(
+            "Largura da página:",
+            pageWidth + "px"
+        );
+
+        console.log(
+            "Resultado da auditoria:",
+            approved + "/" + results.length
+        );
+
+        console.groupEnd();
+
+        return {
+            approved,
+            total: results.length,
+            results
+        };
+
+    }
+
+
+    // Disponibilizar auditoria no console
+
+    window.auditGuardaPatrulha = auditSiteVisual;
+
+
+    // Executar após carregamento inicial
+
+    if (document.readyState === "complete") {
+
+        auditSiteVisual();
+
+    } else {
+
+        window.addEventListener(
+            "load",
+            auditSiteVisual,
+            { once: true }
+        );
+
+    }
+
+    console.log(
+        "Auditoria visual inicializada!"
+    );
+        
                     
 
 

@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.7.1
+// Versão 1.7.2
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.7.1");
+    console.log("GUARDA PATRULHA | Versão 1.7.2");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
@@ -1163,4 +1163,877 @@ document.addEventListener("DOMContentLoaded", () => {
 // ========================================
 // FIM DO SCRIPT
 // GUARDA PATRULHA | Versão 1.6.6.1
+
 // ========================================
+
+
+// ============================================
+// 25. ÍCONES PERSONALIZADOS DOS SERVIÇOS
+// GUARDA PATRULHA | Versão 1.7.2
+// ============================================
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================
+    // 25.1 BIBLIOTECA DE ÍCONES SVG
+    // ========================================
+
+    const serviceIcons = {
+
+
+        // ÍCONE 01 - RONDA RESIDENCIAL
+
+        residencial: `
+
+            <path d="
+                M4 22
+                24 5
+                44 22
+                M10 18
+                V42
+                H38
+                V18
+                M19 42
+                V31
+                H29
+                V42
+            "/>
+
+            <path
+                d="
+                    M24 14
+                    32 18
+                    V24
+                    C32 29 24 33 24 33
+                    S16 29 16 24
+                    V18
+                    Z
+                "
+                fill="#242424"
+            />
+
+            <path d="
+                m20 23
+                3 3
+                5 -6
+            "/>
+
+        `,
+
+
+        // ÍCONE 02 - RONDA COMERCIAL
+
+        comercial: `
+
+            <path d="
+                M8 19
+                V42
+                H40
+                V19
+            "/>
+
+            <path d="
+                M5 19
+                10 7
+                H38
+                L43 19
+            "/>
+
+            <path d="
+                M5 19
+                Q10 29 15 19
+                Q19 29 24 19
+                Q29 29 33 19
+                Q38 29 43 19
+            "/>
+
+            <path d="
+                M15 7 V19
+                M24 7 V19
+                M33 7 V19
+            "/>
+
+            <path d="
+                M15 30
+                H25
+                V36
+                H15
+                Z
+            "/>
+
+            <path d="
+                M31 30
+                V42
+            "/>
+
+        `,
+
+
+        // ÍCONE 03 - RONDA NOTURNA
+
+        noturna: `
+
+            <path d="
+                M31 5
+                A19 19 0 1 0 43 32
+                A17 17 0 0 1 31 5
+                Z
+            "/>
+
+            <path d="
+                M36 9 V19
+                M31 14 H41
+            "/>
+
+            <path d="
+                M42 3 V9
+                M39 6 H45
+            "/>
+
+            <path d="
+                M11 31
+                17 26
+                23 31
+            "/>
+
+        `,
+
+
+        // ÍCONE 04 - RONDA RURAL
+
+        rural: `
+
+            <path d="
+                M3 42
+                H45
+            "/>
+
+            <path d="
+                M5 34
+                14 24
+                H26
+                L35 34
+            "/>
+
+            <path d="
+                M9 30
+                V42
+                H31
+                V30
+            "/>
+
+            <path d="
+                M16 42
+                V34
+                H24
+                V42
+            "/>
+
+            <path d="
+                M36 30
+                V42
+            "/>
+
+            <path d="
+                M28 30
+                36 18
+                44 30
+                Z
+            "/>
+
+            <path d="
+                M30 20
+                36 9
+                42 20
+            "/>
+
+        `,
+
+
+        // ÍCONE 05 - MONITORAMENTO DE ALARMES
+
+        alarmes: `
+
+            <path d="
+                M9 36
+                H39
+                V42
+                H9
+                Z
+            "/>
+
+            <path d="
+                M14 36
+                V25
+                A10 10 0 0 1 34 25
+                V36
+            "/>
+
+            <path d="
+                M24 4 V10
+                M5 12 11 17
+                M43 12 37 17
+                M2 26 H8
+                M40 26 H46
+            "/>
+
+            <path d="
+                M19 27
+                25 21
+                23 29
+                29 25
+            "/>
+
+        `,
+
+
+        // ÍCONE 06 - ATENDIMENTO 24 HORAS
+
+        atendimento: `
+
+            <path d="
+                M24 4
+                41 11
+                V24
+                C41 36 24 44 24 44
+                S7 36 7 24
+                V11
+                Z
+            "/>
+
+            <circle
+                cx="24"
+                cy="23"
+                r="11"
+            />
+
+            <path d="
+                M24 15
+                V23
+                L30 27
+            "/>
+
+        `
+
+    };
+
+
+    // ========================================
+    // 25.2 CRIAR ÍCONES
+    // ========================================
+
+    function createServiceIcons() {
+
+        const cards = document.querySelectorAll(
+
+            "#servicos .service-card"
+
+        );
+
+        let inserted = 0;
+
+
+        cards.forEach(card => {
+
+            const serviceType =
+                card.dataset.service;
+
+            const iconContent =
+                serviceIcons[serviceType];
+
+            const header =
+                card.querySelector(
+                    ".service-card-header"
+                );
+
+            const category =
+                card.querySelector(
+                    ".service-category"
+                );
+
+
+            // Verificar estrutura
+
+            if (
+                !iconContent ||
+                !header ||
+                !category
+            ) {
+
+                console.warn(
+
+                    "Estrutura de ícone incompleta:",
+
+                    serviceType
+
+                );
+
+                return;
+
+            }
+
+
+            // Impedir ícones duplicados
+
+            if (
+                card.querySelector(".service-icon")
+            ) {
+
+                return;
+
+            }
+
+
+            // Criar grupo de identificação
+
+            const identity =
+                document.createElement("div");
+
+            identity.className =
+                "service-card-identity";
+
+
+            // Criar moldura
+
+            const icon =
+                document.createElement("div");
+
+            icon.className = "service-icon";
+
+            icon.dataset.icon = serviceType;
+
+            icon.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+
+            // Inserir SVG
+
+            icon.innerHTML = `
+
+                <svg
+
+                    xmlns="http://www.w3.org/2000/svg"
+
+                    viewBox="0 0 48 48"
+
+                    fill="none"
+
+                    stroke="currentColor"
+
+                    stroke-width="1.8"
+
+                    stroke-linecap="round"
+
+                    stroke-linejoin="round"
+
+                    aria-hidden="true"
+
+                    focusable="false"
+
+                >
+
+                    ${iconContent}
+
+                </svg>
+
+            `;
+
+
+            // Inserir grupo no cabeçalho
+
+            header.insertBefore(
+
+                identity,
+
+                category
+
+            );
+
+
+            // Organizar ícone e categoria
+
+            identity.appendChild(icon);
+
+            identity.appendChild(category);
+
+            inserted++;
+
+        });
+
+
+        console.log(
+
+            "Ícones personalizados inseridos:",
+
+            inserted
+
+        );
+
+    }
+
+
+    // ========================================
+    // 25.3 AUDITORIA DOS ÍCONES
+    // ========================================
+
+    function auditServiceIcons() {
+
+        const cards = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-card"
+            )
+
+        ];
+
+        const icons = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-icon"
+            )
+
+        ];
+
+        const svgElements = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-icon svg"
+            )
+
+        ];
+
+        const iconTypes = icons.map(
+
+            icon => icon.dataset.icon
+
+        );
+
+
+        const results = [
+
+            {
+
+                teste: "Seis cards disponíveis",
+
+                approved: cards.length === 6
+
+            },
+
+            {
+
+                teste: "Seis ícones personalizados",
+
+                approved: icons.length === 6
+
+            },
+
+            {
+
+                teste: "Seis desenhos SVG",
+
+                approved: svgElements.length === 6
+
+            },
+
+            {
+
+                teste: "Seis ícones diferentes",
+
+                approved:
+
+                    iconTypes.length === 6 &&
+
+                    iconTypes.every(Boolean) &&
+
+                    new Set(iconTypes).size === 6
+
+            },
+
+            {
+
+                teste: "Ícone residencial",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="residencial"] ' +
+                        '[data-icon="residencial"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Ícone comercial",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="comercial"] ' +
+                        '[data-icon="comercial"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Ícone noturno",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="noturna"] ' +
+                        '[data-icon="noturna"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Ícone rural",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="rural"] ' +
+                        '[data-icon="rural"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Ícone de alarmes",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="alarmes"] ' +
+                        '[data-icon="alarmes"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Ícone atendimento 24h",
+
+                approved: Boolean(
+
+                    document.querySelector(
+                        '[data-service="atendimento"] ' +
+                        '[data-icon="atendimento"] svg'
+                    )
+
+                )
+
+            },
+
+            {
+
+                teste: "Nenhum ícone duplicado",
+
+                approved:
+
+                    cards.length === 6 &&
+
+                    cards.every(card =>
+
+                        card.querySelectorAll(
+                            ".service-icon"
+                        ).length === 1
+
+                    )
+
+            },
+
+            {
+
+                teste: "SVG com proporção correta",
+
+                approved:
+
+                    svgElements.length === 6 &&
+
+                    svgElements.every(svg =>
+
+                        svg.getAttribute("viewBox") ===
+                        "0 0 48 48"
+
+                    )
+
+            },
+
+            {
+
+                teste: "Ícones com dimensões visíveis",
+
+                approved:
+
+                    icons.length === 6 &&
+
+                    icons.every(icon => {
+
+                        const rect =
+                            icon.getBoundingClientRect();
+
+                        return (
+
+                            rect.width > 0 &&
+
+                            rect.height > 0
+
+                        );
+
+                    })
+
+            },
+
+            {
+
+                teste: "Acessibilidade dos ícones",
+
+                approved:
+
+                    icons.length === 6 &&
+
+                    icons.every(icon =>
+
+                        icon.getAttribute(
+                            "aria-hidden"
+                        ) === "true"
+
+                    )
+
+            },
+
+            {
+
+                teste: "Categorias preservadas",
+
+                approved:
+
+                    cards.length === 6 &&
+
+                    cards.every(card =>
+
+                        card.querySelector(
+                            ".service-card-identity " +
+                            ".service-category"
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Numeração preservada",
+
+                approved:
+
+                    cards.length === 6 &&
+
+                    cards.every((card, index) =>
+
+                        card.querySelector(
+                            ".service-number"
+                        )?.textContent.trim() ===
+
+                        String(index + 1)
+                            .padStart(2, "0")
+
+                    )
+
+            },
+
+            {
+
+                teste: "Botões de orçamento preservados",
+
+                approved:
+
+                    cards.length === 6 &&
+
+                    cards.every(card =>
+
+                        card.querySelector(
+                            '.service-link[href="#orcamento"]'
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Nenhuma rolagem horizontal",
+
+                approved:
+
+                    document.documentElement.scrollWidth <=
+
+                    document.documentElement.clientWidth + 1
+
+            }
+
+        ];
+
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | Auditoria dos ícones"
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado da auditoria dos ícones:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 25.4 INICIALIZAÇÃO
+    // ========================================
+
+    function initServiceIcons() {
+
+        createServiceIcons();
+
+
+        // Comandos disponíveis no console
+
+        window.auditIcones =
+            auditServiceIcons;
+
+        window.recriarIconesServicos =
+            createServiceIcons;
+
+
+        console.log(
+
+            "GUARDA PATRULHA | Ícones 1.7.2"
+
+        );
+
+        console.log(
+
+            "Ícones personalizados inicializados!"
+
+        );
+
+
+        if (
+            document.readyState === "complete"
+        ) {
+
+            auditServiceIcons();
+
+        } else {
+
+            window.addEventListener(
+
+                "load",
+
+                auditServiceIcons,
+
+                { once: true }
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 25.5 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (
+        document.readyState === "loading"
+    ) {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initServiceIcons,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initServiceIcons();
+
+    }
+
+})();
+
+
+// ============================================
+// FIM DOS ÍCONES PERSONALIZADOS
+// GUARDA PATRULHA | 1.7.2
+// ============================================
+                      

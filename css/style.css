@@ -4920,5 +4920,288 @@ html {
 /* =========================================
    FIM DA ESTRUTURA DOS SERVIÇOS
    GUARDA PATRULHA | 1.7.1
+
+
+/* =========================================
+   26. ÍCONES PERSONALIZADOS DOS SERVIÇOS
+   Versão 1.7.2
 ========================================= */
+ 
+
+
+/* 26.1 GRUPO DE IDENTIFICAÇÃO */
+
+.service-card-identity {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-width: 0;
+
+}
+
+
+/* 26.2 CABEÇALHO DO CARD */
+
+.services .service-card-header {
+
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+
+}
+
+
+/* 26.3 MOLDURA DO ÍCONE */
+
+.service-icon {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 82px;
+
+    height: 82px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        145deg,
+        #333333,
+        #191919 55%,
+        #111111
+    );
+
+    border: 1px solid #777777;
+
+    border-radius: 15px;
+
+    box-shadow:
+
+        inset 0 1px 1px
+        rgba(255, 255, 255, .12),
+
+        inset 0 -1px 2px
+        rgba(0, 0, 0, .5),
+
+        0 8px 18px
+        rgba(0, 0, 0, .35);
+
+    color: #dce0e4;
+
+}
+
+
+/* 26.4 MOLDURA INTERNA */
+
+.service-icon::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid
+        rgba(255, 255, 255, .06);
+
+    border-radius: 10px;
+
+    pointer-events: none;
+
+}
+
+
+/* 26.5 DETALHE PRATEADO */
+
+.service-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 18%;
+
+    width: 64%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        transparent
+    );
+
+    opacity: .65;
+
+    pointer-events: none;
+
+}
+
+
+/* 26.6 DESENHO VETORIAL */
+
+.service-icon svg {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: drop-shadow(
+        0 2px 3px rgba(0, 0, 0, .5)
+    );
+
+}
+
+
+/* 26.7 NUMERAÇÃO */
+
+.services .service-number {
+
+    margin-top: 5px;
+
+    font-size: 2.8rem;
+
+    color: #858b91;
+
+}
+
+
+/* 26.8 CATEGORIA */
+
+.service-card-identity .service-category {
+
+    max-width: 100%;
+
+}
+
+
+/* 26.9 TABLETS */
+
+@media (max-width: 1100px) {
+
+    .service-icon {
+
+        width: 76px;
+
+        height: 76px;
+
+    }
+
+    .service-icon svg {
+
+        width: 44px;
+
+        height: 44px;
+
+    }
+
+}
+
+
+/* 26.10 CELULARES */
+
+@media (max-width: 600px) {
+
+    .service-icon {
+
+        width: 74px;
+
+        height: 74px;
+
+        border-radius: 12px;
+
+    }
+
+    .service-icon svg {
+
+        width: 43px;
+
+        height: 43px;
+
+    }
+
+    .service-card-identity {
+
+        gap: 12px;
+
+    }
+
+    .services .service-number {
+
+        font-size: 2.5rem;
+
+    }
+
+    .services .service-card-header {
+
+        margin-bottom: 22px;
+
+    }
+
+}
+
+
+/* 26.11 TELAS PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .service-icon {
+
+        width: 66px;
+
+        height: 66px;
+
+    }
+
+    .service-icon svg {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+}
+
+
+/* =========================================
+   FIM DOS ÍCONES PERSONALIZADOS
+   GUARDA PATRULHA | 1.7.2
+========================================= */
+
+ 
 

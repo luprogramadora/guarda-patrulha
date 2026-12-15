@@ -5983,5 +5983,611 @@ html {
    GUARDA PATRULHA | Versão 1.7.3
 ========================================= */
    
+/* =========================================
+   28. ANIMAÇÕES INTERATIVAS DOS SERVIÇOS
+   GUARDA PATRULHA | Versão 1.7.4
+========================================= */
+
+
+/* 28.1 CONFIGURAÇÕES DAS ANIMAÇÕES */
+
+.services {
+
+    --service-animation-speed: .35s;
+
+    --service-animation-ease:
+        cubic-bezier(.22, 1, .36, 1);
+
+}
+
+
+/* 28.2 TRANSIÇÃO DOS CARDS */
+
+.services .service-card {
+
+    transition:
+
+        transform .4s var(--service-animation-ease),
+
+        box-shadow .4s ease,
+
+        border-color .4s ease;
+
+}
+
+
+/* 28.3 ILUMINAÇÃO DINÂMICA */
+
+.services .service-card::after {
+
+    transition:
+
+        opacity .4s ease;
+
+    opacity: .75;
+
+}
+
+
+/* 28.4 ANIMAÇÃO DOS ÍCONES */
+
+.services .service-icon {
+
+    transition:
+
+        transform .4s var(--service-animation-ease),
+
+        box-shadow .4s ease,
+
+        border-color .4s ease;
+
+}
+
+.services .service-icon svg {
+
+    transition:
+
+        transform .4s var(--service-animation-ease),
+
+        filter .4s ease;
+
+}
+
+
+/* 28.5 ANIMAÇÃO DA NUMERAÇÃO */
+
+.services .service-number {
+
+    transition:
+
+        transform .4s ease,
+
+        filter .4s ease;
+
+}
+
+
+/* 28.6 ANIMAÇÃO DAS CATEGORIAS */
+
+.services .service-category {
+
+    transition:
+
+        border-color .35s ease,
+
+        box-shadow .35s ease,
+
+        color .35s ease;
+
+}
+
+
+/* 28.7 EXPANSÃO DOS DIVISORES */
+
+.services .service-divider {
+
+    transition:
+
+        width .45s var(--service-animation-ease),
+
+        box-shadow .35s ease;
+
+}
+
+
+/* 28.8 ANIMAÇÃO DOS DIFERENCIAIS */
+
+.services .service-features li::before {
+
+    transition:
+
+        box-shadow .35s ease,
+
+        transform .35s ease;
+
+}
+
+
+/* 28.9 TRANSIÇÃO DOS BOTÕES */
+
+.services .service-link {
+
+    overflow: hidden;
+
+    transition:
+
+        transform .3s ease,
+
+        box-shadow .35s ease,
+
+        background .35s ease;
+
+}
+
+
+/* 28.10 REFLEXO METÁLICO EM MOVIMENTO */
+
+.services .service-link::before {
+
+    background: linear-gradient(
+
+        115deg,
+
+        transparent 25%,
+
+        rgba(255, 255, 255, .65) 48%,
+
+        transparent 70%
+
+    );
+
+    transform: translateX(-120%);
+
+    pointer-events: none;
+
+}
+
+@keyframes serviceMetalShine {
+
+    from {
+
+        transform: translateX(-120%);
+
+    }
+
+    to {
+
+        transform: translateX(120%);
+
+    }
+
+}
+
+
+/* 28.11 ANIMAÇÃO DAS SETAS */
+
+.services .service-link span,
+
+.services .services-cta-button span {
+
+    display: inline-block;
+
+    transition:
+
+        transform .35s
+        var(--service-animation-ease);
+
+}
+
+
+/* 28.12 EFEITOS PARA COMPUTADORES */
+
+@media (hover: hover) and (pointer: fine) {
+
+    /* Elevação dos cards */
+
+    .services .service-card:hover {
+
+        transform: translateY(-8px);
+
+        border-color: rgba(
+            229, 231, 235, .35
+        );
+
+        box-shadow:
+
+            0 22px 45px
+            rgba(0, 0, 0, .55),
+
+            0 0 25px
+            rgba(191, 195, 199, .10),
+
+            inset 0 1px 0
+            rgba(255, 255, 255, .18);
+
+    }
+
+
+    /* Iluminação dos cards */
+
+    .services .service-card:hover::after {
+
+        opacity: 1;
+
+    }
+
+
+    /* Ampliação dos ícones */
+
+    .services .service-card:hover
+    .service-icon {
+
+        transform: scale(1.08);
+
+        box-shadow:
+
+            0 10px 25px
+            rgba(0, 0, 0, .45),
+
+            0 0 22px
+            rgba(229, 231, 235, .18);
+
+    }
+
+
+    /* Brilho dos desenhos */
+
+    .services .service-card:hover
+    .service-icon svg {
+
+        transform: scale(1.05);
+
+        filter:
+
+            drop-shadow(
+                0 0 7px
+                rgba(255, 255, 255, .35)
+            );
+
+    }
+
+
+    /* Numeração iluminada */
+
+    .services .service-card:hover
+    .service-number {
+
+        transform: translateY(-2px);
+
+        filter: drop-shadow(
+            0 0 8px
+            rgba(255, 255, 255, .20)
+        );
+
+    }
+
+
+    /* Categorias iluminadas */
+
+    .services .service-card:hover
+    .service-category {
+
+        border-color: #92979d;
+
+        color: #ffffff;
+
+        box-shadow:
+
+            0 0 10px
+            rgba(191, 195, 199, .10);
+
+    }
+
+
+    /* Expansão do divisor */
+
+    .services .service-card:hover
+    .service-divider {
+
+        width: 85px;
+
+        box-shadow:
+
+            0 0 12px
+            rgba(229, 231, 235, .35);
+
+    }
+
+
+    /* Diferenciais iluminados */
+
+    .services .service-card:hover
+    .service-features li::before {
+
+        box-shadow:
+
+            0 0 8px
+            rgba(255, 255, 255, .45);
+
+    }
+
+
+    /* Botões iluminados */
+
+    .services .service-link:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow:
+
+            0 8px 20px
+            rgba(0, 0, 0, .35),
+
+            0 0 15px
+            rgba(229, 231, 235, .20);
+
+    }
+
+
+    /* Reflexo metálico */
+
+    .services .service-card:hover
+    .service-link::before {
+
+        animation:
+
+            serviceMetalShine
+            .9s ease both;
+
+    }
+
+
+    /* Movimento das setas */
+
+    .services .service-link:hover span,
+
+    .services .services-cta-button:hover span {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+
+/* 28.13 NAVEGAÇÃO PELO TECLADO */
+
+.services .service-card:focus-within {
+
+    border-color: #92979d;
+
+    box-shadow:
+
+        0 15px 35px
+        rgba(0, 0, 0, .4),
+
+        0 0 20px
+        rgba(229, 231, 235, .12);
+
+}
+
+.services .service-card:focus-within
+.service-divider {
+
+    width: 85px;
+
+}
+
+.services .service-link:focus-visible span,
+
+.services .services-cta-button:focus-visible span {
+
+    transform: translateX(4px);
+
+}
+
+
+/* 28.14 INTERAÇÃO COM CELULARES */
+
+@media (hover: none), (pointer: coarse) {
+
+    .services .service-card:hover {
+
+        transform: none;
+
+    }
+
+    .services .service-card.is-touching {
+
+        border-color: #92979d;
+
+        box-shadow:
+
+            0 10px 25px
+            rgba(0, 0, 0, .4),
+
+            0 0 18px
+            rgba(229, 231, 235, .12);
+
+    }
+
+    .services .service-card.is-touching
+    .service-icon {
+
+        transform: scale(1.05);
+
+    }
+
+    .services .service-card.is-touching
+    .service-divider {
+
+        width: 70px;
+
+    }
+
+    .services .service-link:active,
+
+    .services .services-cta-button:active {
+
+        transform: scale(.98);
+
+    }
+
+}
+
+
+/* 28.15 ANIMAÇÃO DE ENTRADA */
+
+@keyframes serviceReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(22px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* A animação acontece somente
+   quando o elemento entra na tela */
+
+.services .service-card.is-revealing,
+
+.services .services-cta.is-revealing {
+
+    animation:
+
+        serviceReveal
+        .65s
+        var(--service-animation-ease)
+        both;
+
+    animation-delay:
+
+        var(--service-delay, 0ms);
+
+}
+
+
+/* 28.16 CHAMADA COMERCIAL */
+
+.services .services-cta {
+
+    transition:
+
+        box-shadow .4s ease,
+
+        border-color .4s ease;
+
+}
+
+.services .services-cta-button {
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .services .services-cta:hover {
+
+        border-color: rgba(
+            229, 231, 235, .35
+        );
+
+        box-shadow:
+
+            0 18px 40px
+            rgba(0, 0, 0, .45),
+
+            0 0 22px
+            rgba(229, 231, 235, .08);
+
+    }
+
+}
+
+
+/* 28.17 MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services .service-card,
+
+    .services .service-card::before,
+
+    .services .service-card::after,
+
+    .services .service-icon,
+
+    .services .service-icon svg,
+
+    .services .service-number,
+
+    .services .service-category,
+
+    .services .service-divider,
+
+    .services .service-features li::before,
+
+    .services .service-link,
+
+    .services .service-link::before,
+
+    .services .service-link span,
+
+    .services .services-cta,
+
+    .services .services-cta-button,
+
+    .services .services-cta-button span {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+        animation-delay: 0ms !important;
+
+    }
+
+    .services .service-card,
+
+    .services .services-cta {
+
+        opacity: 1 !important;
+
+    }
+
+    .services .service-link::before {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================
+   FIM DAS ANIMAÇÕES INTERATIVAS
+   GUARDA PATRULHA | Versão 1.7.4
+========================================= */
+
  
 

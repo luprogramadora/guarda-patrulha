@@ -3889,4 +3889,1704 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ============================================
 // FIM DAS ANIMAÇÕES IN
+
+
+// ============================================
+// 28. INTEGRAÇÃO COM ORÇAMENTO
+// GUARDA PATRULHA | Versão 1.7.5
+// ============================================
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================
+    // 28.1 SERVIÇOS DISPONÍVEIS
+    // ========================================
+
+    const serviceNames = {
+
+        residencial: "Ronda residencial",
+
+        comercial: "Ronda comercial",
+
+        noturna: "Ronda noturna",
+
+        rural: "Ronda rural",
+
+        alarmes: "Monitoramento de alarmes",
+
+        atendimento: "Atendimento 24 horas",
+
+        outros: "Outros"
+
+    };
+
+
+    const serviceKeys = [
+
+        "residencial",
+
+        "comercial",
+
+        "noturna",
+
+        "rural",
+
+        "alarmes",
+
+        "atendimento"
+
+    ];
+
+
+    const reducedMotion = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    );
+
+
+    // ========================================
+    // 28.2 ESTADO DA INTEGRAÇÃO
+    // ========================================
+
+    const state = {
+
+        initialized: false,
+
+        form: null,
+
+        select: null,
+
+        confirmation: null,
+
+        confirmationName: null,
+
+        announcement: null,
+
+        highlightTimer: null,
+
+        confirmationTimer: null,
+
+        boundLinks: new WeakSet(),
+
+        selectionCount: 0
+
+    };
+
+
+    // ========================================
+    // 28.3 VALIDAR SERVIÇO
+    // ========================================
+
+    function isValidService(service) {
+
+        return Object.prototype.hasOwnProperty.call(
+
+            serviceNames,
+
+            service
+
+        );
+
+    }
+
+
+    function hasServiceOption(service) {
+
+        if (!state.select) return false;
+
+        return Array.from(
+
+            state.select.options
+
+        ).some(option =>
+
+            option.value === service &&
+
+            !option.disabled
+
+        );
+
+    }
+
+
+    // ========================================
+    // 28.4 CRIAR CONFIRMAÇÃO VISUAL
+    // ========================================
+
+    function createConfirmation() {
+
+        let confirmation =
+
+            state.form.querySelector(
+
+                "#quote-service-confirmation"
+
+            );
+
+
+        if (!confirmation) {
+
+            confirmation =
+
+                document.createElement("div");
+
+
+            confirmation.id =
+
+                "quote-service-confirmation";
+
+
+            confirmation.className =
+
+                "quote-service-confirmation";
+
+
+            confirmation.hidden = true;
+
+
+            confirmation.innerHTML = `
+
+                <div
+
+                    class="quote-confirmation-icon"
+
+                    aria-hidden="true"
+
+                >
+
+                    <svg
+
+                        xmlns="http://www.w3.org/2000/svg"
+
+                        viewBox="0 0 32 32"
+
+                        focusable="false"
+
+                    >
+
+                        <path d="
+
+                            M16 3
+
+                            28 8
+
+                            V16
+
+                            C28 24 16 29 16 29
+
+                            S4 24 4 16
+
+                            V8
+
+                            Z
+
+                        "/>
+
+                        <path d="
+
+                            M10 16
+
+                            L14 20
+
+                            L22 12
+
+                        "/>
+
+                    </svg>
+
+                </div>
+
+                <div class="quote-confirmation-content">
+
+                    <span class="quote-confirmation-label">
+
+                        SERVIÇO SELECIONADO
+
+                    </span>
+
+                    <strong class="quote-confirmation-name">
+
+                    </strong>
+
+                    <span class="quote-confirmation-description">
+
+                        Você pode alterar sua escolha
+                        no formulário abaixo.
+
+                    </span>
+
+                </div>
+
+            `;
+
+
+            state.form.prepend(confirmation);
+
+        }
+
+
+        state.confirmation = confirmation;
+
+
+        state.confirmationName =
+
+            confirmation.querySelector(
+
+                ".quote-confirmation-name"
+
+            );
+
+
+        // Região acessível para anúncios
+
+        let announcement =
+
+            state.form.querySelector(
+
+                "#quote-service-announcement"
+
+            );
+
+
+        if (!announcement) {
+
+            announcement =
+
+                document.createElement("div");
+
+
+            announcement.id =
+
+                "quote-service-announcement";
+
+
+            announcement.className =
+
+                "quote-service-announcement";
+
+
+            announcement.setAttribute(
+
+                "role",
+
+                "status"
+
+            );
+
+
+            announcement.setAttribute(
+
+                "aria-live",
+
+                "polite"
+
+            );
+
+
+            announcement.setAttribute(
+
+                "aria-atomic",
+
+                "true"
+
+            );
+
+
+            state.form.appendChild(announcement);
+
+        }
+
+
+        state.announcement = announcement;
+
+    }
+
+
+    // ========================================
+    // 28.5 LIMPAR EFEITOS TEMPORÁRIOS
+    // ========================================
+
+    function clearEffects() {
+
+        clearTimeout(state.highlightTimer);
+
+        clearTimeout(state.confirmationTimer);
+
+
+        state.highlightTimer = null;
+
+        state.confirmationTimer = null;
+
+
+        state.select?.classList.remove(
+
+            "service-highlight"
+
+        );
+
+
+        state.confirmation?.classList.remove(
+
+            "is-updated"
+
+        );
+
+    }
+
+
+    // ========================================
+    // 28.6 ANIMAR CAMPO SELECIONADO
+    // ========================================
+
+    function highlightSelection() {
+
+        clearEffects();
+
+
+        if (reducedMotion.matches) {
+
+            return;
+
+        }
+
+
+        void state.select.offsetWidth;
+
+
+        state.select.classList.add(
+
+            "service-highlight"
+
+        );
+
+
+        state.confirmation.classList.add(
+
+            "is-updated"
+
+        );
+
+
+        state.highlightTimer = setTimeout(() => {
+
+            state.select.classList.remove(
+
+                "service-highlight"
+
+            );
+
+        }, 1000);
+
+
+        state.confirmationTimer = setTimeout(() => {
+
+            state.confirmation.classList.remove(
+
+                "is-updated"
+
+            );
+
+        }, 500);
+
+    }
+
+
+    // ========================================
+    // 28.7 ATUALIZAR CONFIRMAÇÃO
+    // ========================================
+
+    function updateConfirmation(
+
+        service,
+
+        {
+
+            animate = true,
+
+            announce = true
+
+        } = {}
+
+    ) {
+
+        if (
+
+            !state.select ||
+
+            !state.confirmation ||
+
+            !state.confirmationName
+
+        ) {
+
+            return false;
+
+        }
+
+
+        clearEffects();
+
+
+        // Nenhum serviço selecionado
+
+        if (!isValidService(service)) {
+
+            state.confirmation.hidden = true;
+
+
+            state.confirmationName.textContent = "";
+
+
+            state.select.classList.remove(
+
+                "has-service"
+
+            );
+
+
+            if (announce && state.announcement) {
+
+                state.announcement.textContent =
+
+                    "Nenhum serviço selecionado.";
+
+            }
+
+
+            return false;
+
+        }
+
+
+        // Exibir serviço selecionado
+
+        state.confirmationName.textContent =
+
+            serviceNames[service];
+
+
+        state.confirmation.hidden = false;
+
+
+        state.select.classList.add(
+
+            "has-service"
+
+        );
+
+
+        if (announce && state.announcement) {
+
+            state.announcement.textContent =
+
+                "Serviço selecionado: " +
+
+                serviceNames[service];
+
+        }
+
+
+        if (animate) {
+
+            highlightSelection();
+
+        }
+
+
+        return true;
+
+    }
+
+
+    // ========================================
+    // 28.8 SELEÇÃO AUTOMÁTICA
+    // ========================================
+
+    function selectService(
+
+        service,
+
+        {
+
+            animate = true,
+
+            announce = true,
+
+            count = true
+
+        } = {}
+
+    ) {
+
+        if (!state.select) {
+
+            return false;
+
+        }
+
+
+        // Impedir seleção inválida
+
+        if (
+
+            !isValidService(service) ||
+
+            !hasServiceOption(service)
+
+        ) {
+
+            return false;
+
+        }
+
+
+        // Alterar somente o serviço
+
+        state.select.value = service;
+
+
+        updateConfirmation(service, {
+
+            animate,
+
+            announce
+
+        });
+
+
+        if (count) {
+
+            state.selectionCount++;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    // ========================================
+    // 28.9 ROLAGEM ATÉ O ORÇAMENTO
+    // ========================================
+
+    function scrollToQuote() {
+
+        const section =
+
+            document.getElementById("orcamento");
+
+
+        if (!section) return false;
+
+
+        section.scrollIntoView({
+
+            behavior: reducedMotion.matches
+
+                ? "instant"
+
+                : "smooth",
+
+            block: "start"
+
+        });
+
+
+        return true;
+
+    }
+
+
+    // ========================================
+    // 28.10 INTEGRAR OS SEIS CARDS
+    // ========================================
+
+    function bindServiceLinks() {
+
+        const links = document.querySelectorAll(
+
+            "#servicos .service-card .service-link"
+
+        );
+
+
+        links.forEach(link => {
+
+            if (state.boundLinks.has(link)) {
+
+                return;
+
+            }
+
+
+            link.addEventListener("click", event => {
+
+                // Preservar abertura em outra aba
+
+                if (
+
+                    event.defaultPrevented ||
+
+                    event.button !== 0 ||
+
+                    event.ctrlKey ||
+
+                    event.metaKey ||
+
+                    event.shiftKey ||
+
+                    event.altKey
+
+                ) {
+
+                    return;
+
+                }
+
+
+                const card = link.closest(
+
+                    ".service-card"
+
+                );
+
+
+                const service =
+
+                    card?.dataset.service;
+
+
+                const section =
+
+                    document.getElementById(
+
+                        "orcamento"
+
+                    );
+
+
+                if (
+
+                    !section ||
+
+                    !selectService(service)
+
+                ) {
+
+                    // Preservar o link original
+
+                    return;
+
+                }
+
+
+                event.preventDefault();
+
+
+                // Atualizar endereço da página
+
+                if (
+
+                    window.location.hash !==
+
+                    "#orcamento"
+
+                ) {
+
+                    try {
+
+                        history.pushState(
+
+                            null,
+
+                            "",
+
+                            "#orcamento"
+
+                        );
+
+                    } catch (error) {
+
+                        // A rolagem continua funcionando
+
+                    }
+
+                }
+
+
+                scrollToQuote();
+
+
+                // Direcionar foco sem abrir teclado
+
+                state.select.focus({
+
+                    preventScroll: true
+
+                });
+
+
+                console.log(
+
+                    "Serviço selecionado:",
+
+                    serviceNames[service]
+
+                );
+
+            });
+
+
+            state.boundLinks.add(link);
+
+        });
+
+
+        console.log(
+
+            "Links de orçamento integrados:",
+
+            links.length
+
+        );
+
+    }
+
+
+    // ========================================
+    // 28.11 ALTERAÇÃO MANUAL DO SERVIÇO
+    // ========================================
+
+    function bindManualSelection() {
+
+        state.select.addEventListener(
+
+            "change",
+
+            () => {
+
+                updateConfirmation(
+
+                    state.select.value
+
+                );
+
+            }
+
+        );
+
+
+        // Compatibilidade com limpeza do formulário
+
+        state.form.addEventListener(
+
+            "reset",
+
+            () => {
+
+                setTimeout(() => {
+
+                    updateConfirmation(
+
+                        state.select.value,
+
+                        {
+
+                            animate: false,
+
+                            announce: false
+
+                        }
+
+                    );
+
+                }, 0);
+
+            }
+
+        );
+
+
+        // Bloquear envio enquanto estiver
+        // em desenvolvimento
+
+        state.form.addEventListener(
+
+            "submit",
+
+            event => {
+
+                event.preventDefault();
+
+            }
+
+        );
+
+    }
+
+
+    // ========================================
+    // 28.12 AUDITORIA DA INTEGRAÇÃO
+    // ========================================
+
+    function auditOrcamento() {
+
+        const cards = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card"
+
+            )
+
+        ];
+
+
+        const links = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card .service-link"
+
+            )
+
+        ];
+
+
+        const options = state.select
+
+            ? Array.from(state.select.options)
+
+            : [];
+
+
+        const optionValues = options.map(
+
+            option => option.value
+
+        );
+
+
+        const submitButton = state.form?.querySelector(
+
+            '[type="submit"]'
+
+        );
+
+
+        const currentService =
+
+            state.select?.value || "";
+
+
+        const results = [
+
+            {
+
+                teste: "Integração inicializada",
+
+                approved: state.initialized
+
+            },
+
+            {
+
+                teste: "Formulário encontrado",
+
+                approved: Boolean(state.form)
+
+            },
+
+            {
+
+                teste: "Campo de serviço encontrado",
+
+                approved: Boolean(state.select)
+
+            },
+
+            {
+
+                teste: "Seis cards preservados",
+
+                approved: cards.length === 6
+
+            },
+
+            {
+
+                teste: "Seis links de orçamento",
+
+                approved: links.length === 6
+
+            },
+
+            {
+
+                teste: "Seis links integrados",
+
+                approved:
+
+                    links.length === 6 &&
+
+                    links.every(link =>
+
+                        state.boundLinks.has(link)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Oito opções no formulário",
+
+                approved: options.length === 8
+
+            },
+
+            {
+
+                teste: "Opções sem duplicação",
+
+                approved:
+
+                    optionValues.length === 8 &&
+
+                    new Set(optionValues).size === 8
+
+            },
+
+            ...serviceKeys.map(service => ({
+
+                teste:
+
+                    "Opção: " + serviceNames[service],
+
+                approved:
+
+                    hasServiceOption(service)
+
+            })),
+
+            {
+
+                teste: "Opção Outros disponível",
+
+                approved: hasServiceOption("outros")
+
+            },
+
+            {
+
+                teste: "Opção inicial disponível",
+
+                approved: optionValues.includes("")
+
+            },
+
+            {
+
+                teste: "Cards correspondem às opções",
+
+                approved:
+
+                    cards.length === 6 &&
+
+                    cards.every(card =>
+
+                        hasServiceOption(
+
+                            card.dataset.service
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Confirmação visual disponível",
+
+                approved:
+
+                    Boolean(state.confirmation)
+
+            },
+
+            {
+
+                teste: "Confirmação sem duplicação",
+
+                approved:
+
+                    document.querySelectorAll(
+
+                        "#quote-service-confirmation"
+
+                    ).length === 1
+
+            },
+
+            {
+
+                teste: "Confirmação sincronizada",
+
+                approved:
+
+                    Boolean(state.confirmation) &&
+
+                    (
+
+                        isValidService(currentService)
+
+                            ? (
+
+                                !state.confirmation.hidden &&
+
+                                state.confirmationName
+
+                                    ?.textContent ===
+
+                                serviceNames[currentService]
+
+                            )
+
+                            : state.confirmation.hidden
+
+                    )
+
+            },
+
+            {
+
+                teste: "Anúncio acessível disponível",
+
+                approved:
+
+                    state.announcement
+
+                        ?.getAttribute("aria-live") ===
+
+                    "polite"
+
+            },
+
+            {
+
+                teste: "Destino do orçamento preservado",
+
+                approved:
+
+                    Boolean(
+
+                        document.getElementById(
+
+                            "orcamento"
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Chamada comercial preservada",
+
+                approved:
+
+                    Boolean(
+
+                        document.querySelector(
+
+                            '.services-cta-button' +
+
+                            '[href="#orcamento"]'
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Envio real permanece desabilitado",
+
+                approved:
+
+                    Boolean(submitButton?.disabled)
+
+            },
+
+            {
+
+                teste: "Nenhuma rolagem horizontal",
+
+                approved:
+
+                    document.documentElement
+
+                        .scrollWidth <=
+
+                    document.documentElement
+
+                        .clientWidth + 1
+
+            }
+
+        ];
+
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+
+            "Auditoria da integração com orçamento"
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado da integração:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.log(
+
+            "Seleções automáticas realizadas:",
+
+            state.selectionCount
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 28.13 TESTAR TODAS AS SELEÇÕES
+    // ========================================
+
+    function testServiceSelection() {
+
+        if (!state.form || !state.select) {
+
+            console.warn(
+
+                "Formulário não encontrado."
+
+            );
+
+            return null;
+
+        }
+
+
+        // Preservar seleção original
+
+        const originalService =
+
+            state.select.value;
+
+
+        const originalAnnouncement =
+
+            state.announcement.textContent;
+
+
+        const fields = [
+
+            ...state.form.querySelectorAll(
+
+                "input, textarea, select"
+
+            )
+
+        ].filter(field =>
+
+            field !== state.select
+
+        );
+
+
+        function readFields() {
+
+            return JSON.stringify(
+
+                fields.map(field => ({
+
+                    value: field.value,
+
+                    checked: field.checked
+
+                }))
+
+            );
+
+        }
+
+
+        const originalFields = readFields();
+
+
+        const results = [];
+
+
+        try {
+
+            // Testar seis serviços e Outros
+
+            Object.keys(serviceNames).forEach(service => {
+
+                const success = selectService(
+
+                    service,
+
+                    {
+
+                        animate: false,
+
+                        announce: false,
+
+                        count: false
+
+                    }
+
+                );
+
+
+                results.push({
+
+                    teste:
+
+                        "Selecionar " +
+
+                        serviceNames[service],
+
+                    approved:
+
+                        success &&
+
+                        state.select.value === service &&
+
+                        !state.confirmation.hidden &&
+
+                        state.confirmationName
+
+                            .textContent ===
+
+                        serviceNames[service]
+
+                });
+
+            });
+
+            // Testar serviço inexistente
+
+            const beforeInvalid =
+
+                state.select.value;
+
+
+            const invalidResult = selectService(
+
+                "servico-inexistente",
+
+                {
+
+                    animate: false,
+
+                    announce: false,
+
+                    count: false
+
+                }
+
+            );
+
+
+            results.push({
+
+                teste: "Rejeitar serviço inválido",
+
+                approved:
+
+                    !invalidResult &&
+
+                    state.select.value === beforeInvalid
+
+            });
+
+
+            // Testar seleção manual
+
+            state.select.value = "residencial";
+
+
+            state.select.dispatchEvent(
+
+                new Event("change", {
+
+                    bubbles: true
+
+                })
+
+            );
+
+
+            results.push({
+
+                teste: "Alteração manual sincronizada",
+
+                approved:
+
+                    state.confirmationName
+
+                        .textContent ===
+
+                    serviceNames.residencial
+
+            });
+
+
+            // Testar opção vazia
+
+            state.select.value = "";
+
+
+            updateConfirmation("", {
+
+                animate: false,
+
+                announce: false
+
+            });
+
+
+            results.push({
+
+                teste: "Limpar seleção",
+
+                approved:
+
+                    state.confirmation.hidden &&
+
+                    !state.select.classList.contains(
+
+                        "has-service"
+
+                    )
+
+            });
+
+
+            // Verificar os outros campos
+
+            results.push({
+
+                teste: "Dados do cliente preservados",
+
+                approved:
+
+                    readFields() === originalFields
+
+            });
+
+        } finally {
+
+            // Restaurar seleção original
+
+            state.select.value = originalService;
+
+
+            updateConfirmation(
+
+                originalService,
+
+                {
+
+                    animate: false,
+
+                    announce: false
+
+                }
+
+            );
+
+
+            state.announcement.textContent =
+
+                originalAnnouncement;
+
+        }
+
+
+        results.push({
+
+            teste: "Seleção original restaurada",
+
+            approved:
+
+                state.select.value === originalService
+
+        });
+
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+
+            "Teste das seleções de orçamento"
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado das seleções:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+        }
+
+
+    // ========================================
+    // 28.14 INICIALIZAÇÃO
+    // ========================================
+
+    function initQuoteIntegration() {
+
+        if (state.initialized) {
+
+            return;
+
+        }
+
+
+        state.form = document.getElementById(
+
+            "quote-form"
+
+        );
+
+
+        state.select = state.form?.querySelector(
+
+            "#servico"
+
+        );
+
+        if (!state.form || !state.select) {
+
+            console.warn(
+
+                "Integração com orçamento: " +
+
+                "formulário ou campo não encontrado."
+
+            );
+
+            return;
+
+        }
+
+
+        createConfirmation();
+
+        bindServiceLinks();
+
+        bindManualSelection();
+
+
+        state.initialized = true;
+
+
+        updateConfirmation(
+
+            state.select.value,
+
+            {
+
+                
+                animate: false,
+
+                announce: false
+
+            }
+
+        );
+
+
+        // Comandos disponíveis no Eruda
+
+        window.auditOrcamento =
+
+            auditOrcamento;
+
+
+        window.testarSelecoesOrcamento =
+
+            testServiceSelection;
+
+
+        console.log(
+
+            "GUARDA PATRULHA | Orçamento 1.7.5"
+
+        );
+
+
+        console.log(
+            "Integração com orçamento inicializada!"
+
+        );
+
+
+        console.log(
+
+            "Envio real permanece desabilitado."
+
+        );
+
+
+        if (document.readyState === "complete") {
+
+            auditOrcamento();
+
+        } else {
+
+            window.addEventListener(
+
+                "load",
+
+                auditOrcamento,
+
+                { once: true }
+
+            );
+
+        }
+}
+
+
+    // ========================================
+    // 28.15 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initQuoteIntegration,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initQuoteIntegration();
+
+    }
+
+    })();
+
+
+// ============================================
+// FIM DA INTEGRAÇÃO COM ORÇAMENTO
+// GUARDA PATRULHA | Versão 1.7.5
+// ============================================
+
+        
  

@@ -7022,5 +7022,807 @@ html {
 ========================================= */
 
 
+/* =========================================
+   30. RESPONSIVIDADE AVANÇADA DOS SERVIÇOS
+   GUARDA PATRULHA | Versão 1.7.6
+========================================= */
+
+
+/* 30.1 VARIÁVEIS RESPONSIVAS */
+
+.services {
+
+    --service-columns: 3;
+
+    --service-grid-gap: 25px;
+
+    --service-card-padding: 30px;
+
+    --service-icon-size: 82px;
+
+    --service-svg-size: 48px;
+
+    --service-title-size: 1.9rem;
+
+    --service-number-size: 2.8rem;
+
+}
+
+
+/* 30.2 ORGANIZAÇÃO DO CONTAINER */
+
+.services > .container {
+
+    min-width: 0;
+
+    max-width: 1280px;
+
+}
+
+.services .services-heading {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.services .services-heading h2 {
+
+    font-size: clamp(
+        2rem,
+        4vw,
+        3.5rem
+    );
+
+}
+
+.services .services-heading p {
+
+    max-width: 700px;
+
+    margin-inline: auto;
+
+    line-height: 1.8;
+
+}
+
+
+/* 30.3 GRID INTELIGENTE */
+
+.services .services-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(
+            var(--service-columns),
+            minmax(0, 1fr)
+        );
+
+    gap: var(--service-grid-gap);
+
+    align-items: stretch;
+
+    min-width: 0;
+
+}
+
+
+/* 30.4 DIMENSIONAMENTO DOS CARDS */
+
+.services .service-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    height: 100%;
+
+    padding: var(--service-card-padding);
+
+}
+
+
+/* 30.5 CABEÇALHO DOS CARDS */
+
+.services .service-card-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+.services .service-card-identity {
+
+    flex: 1;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+}
+
+
+/* 30.6 ÍCONES METÁLICOS */
+
+.services .service-icon {
+
+    width: var(--service-icon-size);
+
+    height: var(--service-icon-size);
+
+    flex-shrink: 0;
+
+}
+
+.services .service-icon svg {
+
+    width: var(--service-svg-size);
+
+    height: var(--service-svg-size);
+
+    max-width: 100%;
+
+    max-height: 100%;
+
+}
+
+
+/* 30.7 NUMERAÇÃO CROMADA */
+
+.services .service-number {
+
+    font-size: var(--service-number-size);
+
+    line-height: 1;
+
+    flex-shrink: 0;
+
+}
+
+
+/* 30.8 CATEGORIAS */
+
+.services .service-category {
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+
+}
+
+
+/* 30.9 CONTEÚDO DOS CARDS */
+
+.services .service-card-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.services .service-card h3 {
+
+    font-size: var(--service-title-size);
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+}
+
+.services .service-card p {
+
+    font-size: .85rem;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 30.10 DIFERENCIAIS */
+
+.services .service-features {
+
+    min-width: 0;
+
+    margin-top: auto;
+
+}
+
+.services .service-features li {
+
+    min-width: 0;
+
+    font-size: .8rem;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.services .service-features li::before {
+
+    flex-shrink: 0;
+
+}
+
+
+/* 30.11 RODAPÉ DOS CARDS */
+
+.services .service-card-footer {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin-top: auto;
+
+}
+
+
+/* 30.12 BOTÕES RESPONSIVOS */
+
+.services .service-link {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    min-height: 50px;
+
+    gap: 10px;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.5;
+
+}
+
+.services .service-link span {
+
+    flex-shrink: 0;
+
+}
+
+
+/* 30.13 CHAMADA COMERCIAL */
+
+.services .services-cta {
+
+    min-width: 0;
+
+    max-width: 100%;
+
+}
+
+.services .services-cta-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.services .services-cta h3,
+
+.services .services-cta p {
+
+    overflow-wrap: anywhere;
+
+}
+
+.services .services-cta-button {
+
+    min-height: 52px;
+
+    max-width: 100%;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 30.14 FORMULÁRIO DE ORÇAMENTO */
+
+#orcamento .container {
+
+    min-width: 0;
+
+}
+
+#quote-form {
+
+    width: 100%;
+
+    max-width: 720px;
+
+    min-width: 0;
+
+}
+
+#quote-form input,
+
+#quote-form select,
+
+#quote-form textarea {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+}
+
+#quote-form input,
+
+#quote-form select {
+
+    min-height: 48px;
+
+}
+
+#quote-form label {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+#quote-form .quote-service-confirmation {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+}
+
+#quote-form .quote-confirmation-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#quote-form .quote-confirmation-name,
+
+#quote-form .quote-confirmation-description {
+
+    overflow-wrap: anywhere;
+
+}
+
+#quote-form .btn {
+
+    width: 100%;
+
+    min-height: 50px;
+
+}
+
+
+/* =========================================
+   30.15 MONITORES GRANDES
+   1600px OU MAIS
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .services {
+
+        --service-grid-gap: 30px;
+
+        --service-card-padding: 34px;
+
+        --service-icon-size: 88px;
+
+        --service-svg-size: 50px;
+
+        --service-title-size: 2rem;
+
+    }
+
+}
+
+
+/* =========================================
+   30.16 COMPUTADORES E NOTEBOOKS
+   ATÉ 1280px
+========================================= */
+
+@media (max-width: 1280px) {
+
+    .services {
+
+        --service-grid-gap: 22px;
+
+        --service-card-padding: 27px;
+
+        --service-icon-size: 78px;
+
+        --service-svg-size: 45px;
+
+        --service-title-size: 1.8rem;
+
+    }
+
+}
+
+
+/* =========================================
+   30.17 TABLETS E NOTEBOOKS MENORES
+   ATÉ 1100px
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .services {
+
+        --service-columns: 2;
+
+        --service-grid-gap: 22px;
+
+        --service-card-padding: 28px;
+
+        --service-icon-size: 78px;
+
+        --service-svg-size: 45px;
+
+        --service-title-size: 1.85rem;
+
+    }
+
+    .services .services-cta {
+
+        gap: 25px;
+
+        padding: 30px;
+
+    }
+
+}
+
+
+/* =========================================
+   30.18 TABLETS
+   ATÉ 768px
+========================================= */
+
+@media (max-width: 768px) {
+
+    .services {
+
+        --service-grid-gap: 18px;
+
+        --service-card-padding: 23px;
+
+        --service-icon-size: 72px;
+
+        --service-svg-size: 42px;
+
+        --service-title-size: 1.7rem;
+
+        --service-number-size: 2.5rem;
+
+    }
+
+    .services .services-heading {
+
+        margin-bottom: 35px;
+
+    }
+
+    .services .services-cta {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 25px;
+
+        gap: 20px;
+
+    }
+
+    .services .services-cta-button {
+
+        width: 100%;
+
+    }
+
+    #quote-form {
+
+        padding: 22px;
+
+    }
+
+}
+
+
+/* =========================================
+   30.19 CELULARES
+   ATÉ 600px
+========================================= */
+
+@media (max-width: 600px) {
+
+    .services {
+
+        --service-columns: 1;
+
+        --service-grid-gap: 20px;
+
+        --service-card-padding: 25px;
+
+        --service-icon-size: 76px;
+
+        --service-svg-size: 44px;
+
+        --service-title-size: 1.85rem;
+
+        --service-number-size: 2.6rem;
+
+    }
+
+    .services .service-card-header {
+
+        margin-bottom: 24px;
+
+    }
+
+    .services .service-card p {
+
+        font-size: .85rem;
+
+    }
+
+    .services .service-features {
+
+        gap: 12px;
+
+    }
+
+    .services .service-link {
+
+        min-height: 52px;
+
+        padding: 14px 16px;
+
+    }
+
+    .services .services-cta {
+
+        margin-top: 30px;
+
+    }
+
+    #quote-form input,
+
+    #quote-form select,
+
+    #quote-form textarea {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* =========================================
+   30.20 CELULARES COMPACTOS
+   ATÉ 430px
+========================================= */
+
+@media (max-width: 430px) {
+
+    .services {
+
+        --service-card-padding: 23px;
+
+        --service-grid-gap: 18px;
+
+        --service-icon-size: 74px;
+
+        --service-svg-size: 43px;
+
+        --service-title-size: 1.8rem;
+
+    }
+
+    .services .services-heading p {
+
+        font-size: .85rem;
+
+    }
+
+    .services .services-cta {
+
+        padding: 23px;
+
+    }
+
+    #quote-form {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* =========================================
+   30.21 TELAS MUITO PEQUENAS
+   ATÉ 360px
+========================================= */
+
+@media (max-width: 360px) {
+
+    .services {
+
+        --service-card-padding: 20px;
+
+        --service-grid-gap: 16px;
+
+        --service-icon-size: 66px;
+
+        --service-svg-size: 38px;
+
+        --service-title-size: 1.65rem;
+
+        --service-number-size: 2.3rem;
+
+    }
+
+    .services .service-category {
+
+        font-size: .58rem;
+
+        letter-spacing: .5px;
+
+    }
+
+    .services .service-features li {
+
+        font-size: .75rem;
+
+    }
+
+    .services .service-link {
+
+        font-size: .75rem;
+
+        padding: 12px;
+
+    }
+
+    .services .services-cta {
+
+        padding: 20px;
+
+    }
+
+    #quote-form {
+
+        padding: 16px;
+
+    }
+
+    #quote-form .quote-service-confirmation {
+
+        gap: 10px;
+
+        padding: 12px;
+
+    }
+
+    #quote-form .quote-confirmation-name {
+
+        font-size: 1.2rem;
+
+    }
+
+}
+
+
+/* =========================================
+   30.22 DISPOSITIVOS DE TOQUE
+========================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+    .services .service-card:hover {
+
+        transform: none;
+
+    }
+
+    .services .service-link,
+
+    .services .services-cta-button {
+
+        min-height: 50px;
+
+    }
+
+}
+
+
+/* =========================================
+   30.23 ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services .service-card,
+
+    .services .service-icon,
+
+    .services .service-icon svg,
+
+    .services .service-link,
+
+    .services .services-cta,
+
+    .services .services-cta-button {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   FIM DA RESPONSIVIDADE AVANÇADA
+   GUARDA PATRULHA | Versão 1.7.6
+========================================= */
+   
+
+
  
 

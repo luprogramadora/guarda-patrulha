@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.6.6.1
+// Versão 1.7.1
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.6.6.1");
+    console.log("GUARDA PATRULHA | Versão 1.7.1");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
@@ -941,6 +941,212 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     console.log("Auditoria visual inicializada!");
+    
+    // ====================================
+    // 24. ESTRUTURA DOS SERVIÇOS
+    // Versão 1.7.1
+    // ====================================
+
+    function auditServicesStructure() {
+
+        const servicesSection =
+            document.querySelector("#servicos");
+
+        const serviceCards = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-card"
+            )
+
+        ];
+
+        const serviceTypes = serviceCards.map(
+            card => card.dataset.service
+        );
+
+        const results = [
+
+            {
+                teste: "Seção de serviços encontrada",
+                approved: Boolean(servicesSection)
+            },
+
+            {
+                teste: "Seis cards de serviços",
+                approved: serviceCards.length === 6
+            },
+
+            {
+                teste: "Seis categorias diferentes",
+                approved:
+                    serviceTypes.length === 6 &&
+                    serviceTypes.every(Boolean) &&
+                    new Set(serviceTypes).size === 6
+            },
+
+            {
+                teste: "Todos possuem título",
+                approved:
+                    serviceCards.length === 6 &&
+                    serviceCards.every(card =>
+                        card.querySelector("h3")
+                    )
+            },
+
+            {
+                teste: "Todos possuem descrição",
+                approved:
+                    serviceCards.length === 6 &&
+                    serviceCards.every(card =>
+                        card.querySelector(
+                            ".service-card-content p"
+                        )
+                    )
+            },
+
+            {
+                teste: "Todos possuem três diferenciais",
+                approved:
+                    serviceCards.length === 6 &&
+                    serviceCards.every(card =>
+                        card.querySelectorAll(
+                            ".service-features li"
+                        ).length === 3
+                    )
+            },
+
+            {
+                teste: "Todos possuem numeração",
+                approved:
+                    serviceCards.length === 6 &&
+                    serviceCards.every((card, index) =>
+                        card.querySelector(
+                            ".service-number"
+                        )?.textContent.trim() ===
+                        String(index + 1).padStart(2, "0")
+                    )
+            },
+
+            {
+                teste: "Todos possuem botão de orçamento",
+                approved:
+                    serviceCards.length === 6 &&
+                    serviceCards.every(card =>
+                        card.querySelector(
+                            '.service-link[href="#orcamento"]'
+                        )
+                    )
+            },
+
+            {
+                teste: "Destino do orçamento existe",
+                approved:
+                    Boolean(
+                        document.getElementById("orcamento")
+                    )
+            },
+
+            {
+                teste: "Chamada comercial encontrada",
+                approved:
+                    Boolean(
+                        document.querySelector(
+                            ".services-cta"
+                        )
+                    )
+            },
+
+            {
+                teste: "Botão da chamada comercial",
+                approved:
+                    Boolean(
+                        document.querySelector(
+                            '.services-cta-button[href="#orcamento"]'
+                        )
+                    )
+            },
+
+            {
+                teste: "Nenhuma rolagem horizontal",
+                approved:
+                    document.documentElement.scrollWidth <=
+                    document.documentElement.clientWidth + 1
+            }
+
+        ];
+
+        const approved = results.filter(
+            item => item.approved
+        ).length;
+
+        console.group(
+            "GUARDA PATRULHA | Auditoria dos serviços"
+        );
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+                    ? "APROVADO"
+                    : "REVISAR"
+
+            }))
+
+        );
+
+        console.log(
+            "Resultado da auditoria dos serviços:",
+            approved + "/" + results.length
+        );
+
+        console.groupEnd();
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+    // Disponibilizar comando no console
+
+    window.auditServicos = auditServicesStructure;
+
+    // Executar auditoria inicial
+
+    if (document.readyState === "complete") {
+
+        auditServicesStructure();
+
+    } else {
+
+        window.addEventListener(
+            "load",
+            auditServicesStructure,
+            { once: true }
+        );
+
+    }
+
+    console.log(
+        "Estrutura profissional dos serviços inicializada!"
+    );
+
+    console.log(
+        "Serviços disponíveis:",
+        document.querySelectorAll(
+            "#servicos .service-card"
+        ).length
+    );
+    
 
     // ====================================
     // 23. FINALIZAÇÃO

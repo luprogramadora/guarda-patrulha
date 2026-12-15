@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.7.3
+// Versão 1.7.4
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.7.3");
+    console.log("GUARDA PATRULHA | Versão 1.7.4");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
@@ -2658,8 +2658,1235 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
+
 // ============================================
 // FIM DO ACABAMENTO METÁLICO
 // GUARDA PATRULHA | Versão 1.7.3
 // ============================================
+
+
+// ============================================
+// 27. ANIMAÇÕES INTERATIVAS DOS SERVIÇOS
+// GUARDA PATRULHA | Versão 1.7.4
+// ============================================
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================
+    // 27.1 CONFIGURAÇÕES
+    // ========================================
+
+    const reducedMotion = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    );
+
+    const animationState = {
+
+        initialized: false,
+
+        observer: null,
+
+        touchEnabled: false,
+
+        revealEnabled: false,
+
+        touchCards: new WeakSet(),
+
+        timers: new Map(),
+
+        animationRuns: 0
+
+    };
+
+
+    // ========================================
+    // 27.2 ELEMENTOS DOS SERVIÇOS
+    // ========================================
+
+    function getServiceCards() {
+
+        return [
+
+            ...document.querySelectorAll(
+                "#servicos .service-card"
+            )
+
+        ];
+
+    }
+
+
+    function getRevealElements() {
+
+        return [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card, " +
+
+                "#servicos .services-cta"
+
+            )
+
+        ];
+
+    }
+
+
+    // ========================================
+    // 27.3 LIMPAR ANIMAÇÃO DE ENTRADA
+    // ========================================
+
+    function clearReveal(element) {
+
+        element.classList.remove(
+
+            "is-revealing"
+
+        );
+
+        const timer =
+
+            animationState.timers.get(element);
+
+        if (timer !== undefined) {
+
+            clearTimeout(timer);
+
+            animationState.timers.delete(
+
+                element
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 27.4 EXECUTAR ANIMAÇÃO DE ENTRADA
+    // ========================================
+
+    function revealElement(element, force = false) {
+
+        if (!element) return false;
+
+
+        // Impedir repetição durante a rolagem
+
+        if (
+
+            element.dataset.revealed === "true" &&
+
+            !force
+
+        ) {
+
+            return false;
+
+        }
+
+
+        clearReveal(element);
+
+        element.dataset.revealed = "true";
+
+
+        // Respeitar movimento reduzido
+
+        if (reducedMotion.matches) {
+
+            return false;
+
+        }
+
+
+        // Reiniciar animação quando necessário
+
+        if (force) {
+
+            void element.offsetWidth;
+
+        }
+
+
+        element.classList.add(
+
+            "is-revealing"
+
+        );
+
+        animationState.animationRuns++;
+
+
+        // Limpeza de segurança
+
+        const timer = setTimeout(() => {
+
+            clearReveal(element);
+
+        }, 1200);
+
+
+        animationState.timers.set(
+
+            element,
+
+            timer
+
+        );
+
+        return true;
+
+    }
+
+
+    // ========================================
+    // 27.5 PREPARAR ENTRADA PROGRESSIVA
+    // ========================================
+
+    function initServiceReveal() {
+
+        const elements = getRevealElements();
+
+
+        // Definir pequenos atrasos
+
+        elements.forEach((element, index) => {
+
+            const delay = Math.min(
+
+                (index % 3) * 80,
+
+                160
+
+            );
+
+            element.style.setProperty(
+
+                "--service-delay",
+
+                delay + "ms"
+
+            );
+
+
+            element.addEventListener(
+
+                "animationend",
+
+                event => {
+
+                    if (
+
+                        event.target === element &&
+
+                        event.animationName ===
+                            "serviceReveal"
+
+                    ) {
+
+                        clearReveal(element);
+
+                    }
+
+                }
+
+            );
+
+        });
+
+
+        // Sem animações quando solicitado
+
+        if (reducedMotion.matches) {
+
+            elements.forEach(element => {
+
+                element.dataset.revealed = "true";
+
+            });
+
+            return;
+
+        }
+
+
+        // Compatibilidade com navegadores antigos
+
+        if (
+
+            !("IntersectionObserver" in window)
+
+        ) {
+
+            elements.forEach(element => {
+
+                element.dataset.revealed = "true";
+
+            });
+
+            console.log(
+
+                "Entrada progressiva indisponível. " +
+
+                "Cards mantidos visíveis."
+
+            );
+
+            return;
+
+        }
+
+
+        // Observar entrada dos cards na tela
+
+        animationState.observer =
+
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting) {
+
+                            return;
+
+                        }
+
+                        revealElement(entry.target);
+
+                        animationState.observer
+                            ?.unobserve(entry.target);
+
+                    });
+
+                },
+
+                {
+
+                    threshold: 0.08,
+
+                    rootMargin: "0px 0px -15px 0px"
+
+                }
+
+            );
+
+
+        elements.forEach(element => {
+
+            animationState.observer.observe(
+
+                element
+
+            );
+
+        });
+
+
+        animationState.revealEnabled = true;
+
+        console.log(
+
+            "Entrada progressiva inicializada!"
+
+        );
+
+    }
+
+
+    // ========================================
+    // 27.6 INTERAÇÃO COM TELAS DE TOQUE
+    // ========================================
+
+    function initServiceTouch() {
+
+        const cards = getServiceCards();
+
+
+        cards.forEach(card => {
+
+            if (
+
+                animationState.touchCards.has(card)
+
+            ) {
+
+                return;
+
+            }
+
+
+            let touchTimer = null;
+
+
+            function clearTouch() {
+
+                card.classList.remove(
+
+                    "is-touching"
+
+                );
+
+                if (touchTimer !== null) {
+
+                    clearTimeout(touchTimer);
+
+                    touchTimer = null;
+
+                }
+
+            }
+
+
+            // Início do toque
+
+            card.addEventListener(
+
+                "pointerdown",
+
+                event => {
+
+                    if (
+
+                        event.pointerType !== "touch" &&
+
+                        event.pointerType !== "pen"
+
+                    ) {
+
+                        return;
+
+                    }
+
+                    if (reducedMotion.matches) {
+
+                        return;
+
+                    }
+
+                    clearTouch();
+
+                    card.classList.add(
+
+                        "is-touching"
+
+                    );
+
+
+                    // Segurança contra efeito preso
+
+                    touchTimer = setTimeout(
+
+                        clearTouch,
+
+                        700
+
+                    );
+
+                },
+
+                { passive: true }
+
+            );
+
+
+            // Finalização do toque
+
+            card.addEventListener(
+
+                "pointerup",
+
+                clearTouch,
+
+                { passive: true }
+
+            );
+
+
+            // Cancelamento durante rolagem
+
+            card.addEventListener(
+
+                "pointercancel",
+
+                clearTouch,
+
+                { passive: true }
+
+            );
+
+
+            card.addEventListener(
+
+                "pointerleave",
+
+                clearTouch,
+
+                { passive: true }
+
+            );
+
+
+            card.addEventListener(
+
+                "lostpointercapture",
+
+                clearTouch
+
+            );
+
+
+            animationState.touchCards.add(card);
+
+        });
+
+
+        animationState.touchEnabled =
+
+            cards.length > 0 &&
+
+            cards.every(card =>
+
+                animationState.touchCards.has(card)
+
+            );
+
+
+        console.log(
+
+            "Interações mobile inicializadas!"
+
+        );
+
+    }
+
+
+    // ========================================
+    // 27.7 ACESSIBILIDADE DINÂMICA
+    // ========================================
+
+    function handleMotionPreference() {
+
+        if (!reducedMotion.matches) {
+
+            return;
+
+        }
+
+
+        animationState.observer?.disconnect();
+
+        animationState.observer = null;
+
+        animationState.revealEnabled = false;
+
+
+        getRevealElements().forEach(element => {
+
+            clearReveal(element);
+
+            element.classList.remove(
+
+                "is-touching"
+
+            );
+
+            element.dataset.revealed = "true";
+
+        });
+
+
+        console.log(
+
+            "Movimento reduzido ativado. " +
+
+            "Animações de entrada desativadas."
+
+        );
+
+    }
+
+
+    // ========================================
+    // 27.8 TESTE MANUAL DAS ANIMAÇÕES
+    // ========================================
+
+    function replayServiceAnimations() {
+
+        if (reducedMotion.matches) {
+
+            console.log(
+
+                "Animações desativadas pela " +
+
+                "preferência de acessibilidade."
+
+            );
+
+            return 0;
+
+        }
+
+
+        const elements = getRevealElements();
+
+        let total = 0;
+
+
+        elements.forEach(element => {
+
+            animationState.observer
+                ?.unobserve(element);
+
+            if (revealElement(element, true)) {
+
+                total++;
+
+            }
+
+        });
+
+
+        console.log(
+
+            "Animações reproduzidas:",
+
+            total
+
+        );
+
+        return total;
+
+    }
+
+
+    // ========================================
+    // 27.9 AUDITORIA DAS ANIMAÇÕES
+    // ========================================
+
+    function auditServiceAnimations() {
+
+        const cards = getServiceCards();
+
+        const elements = getRevealElements();
+
+        const icons = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-icon"
+            )
+
+        ];
+
+        const svgElements = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-icon svg"
+            )
+
+        ];
+
+        const numbers = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-number"
+            )
+
+        ];
+
+        const categories = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-category"
+            )
+
+        ];
+
+        const dividers = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-divider"
+            )
+
+        ];
+
+        const buttons = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-link"
+            )
+
+        ];
+
+        const arrows = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-link span"
+            )
+
+        ];
+
+        const cta = document.querySelector(
+
+            "#servicos .services-cta"
+
+        );
+
+
+        // ====================================
+        // FUNÇÕES AUXILIARES
+        // ====================================
+
+        function hasTransition(element) {
+
+            if (!element) return false;
+
+            const durations =
+
+                getComputedStyle(element)
+
+                    .transitionDuration
+
+                    .split(",");
+
+
+            const active = durations.some(
+
+                duration =>
+
+                    parseFloat(duration) > 0
+
+            );
+
+
+            return reducedMotion.matches
+
+                ? !active
+
+                : active;
+
+        }
+
+
+        function allSix(items, condition) {
+
+            return (
+
+                items.length === 6 &&
+
+                items.every(condition)
+
+            );
+
+        }
+
+
+        function hasShine(element) {
+
+            if (!element) return false;
+
+            const style = getComputedStyle(
+
+                element,
+
+                "::before"
+
+            );
+
+            return style.backgroundImage
+
+                .includes("gradient");
+
+        }
+
+
+        // ====================================
+        // TESTES
+        // ====================================
+
+        const results = [
+
+            {
+
+                teste: "Módulo inicializado",
+
+                approved:
+                    animationState.initialized
+
+            },
+
+            {
+
+                teste: "Seis cards preservados",
+
+                approved: cards.length === 6
+
+            },
+
+            {
+
+                teste: "Transições dos cards",
+
+                approved:
+                    allSix(cards, hasTransition)
+
+            },
+
+            {
+
+                teste: "Transições dos ícones",
+
+                approved:
+                    allSix(icons, hasTransition)
+
+            },
+
+            {
+
+                teste: "Transições dos SVGs",
+
+                approved:
+                    allSix(
+                        svgElements,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Transições da numeração",
+
+                approved:
+                    allSix(
+                        numbers,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Transições das categorias",
+
+                approved:
+                    allSix(
+                        categories,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Transições dos divisores",
+
+                approved:
+                    allSix(
+                        dividers,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Transições dos botões",
+
+                approved:
+                    allSix(
+                        buttons,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Transições das setas",
+
+                approved:
+                    allSix(
+                        arrows,
+                        hasTransition
+                    )
+
+            },
+
+            {
+
+                teste: "Reflexos metálicos configurados",
+
+                approved:
+                    allSix(buttons, hasShine)
+
+            },
+
+            {
+
+                teste: "Sete elementos de entrada",
+
+                approved:
+                    elements.length === 7
+
+            },
+
+            {
+
+                teste: "Atrasos progressivos definidos",
+
+                approved:
+
+                    elements.length === 7 &&
+
+                    elements.every(element =>
+
+                        element.style
+
+                            .getPropertyValue(
+                                "--service-delay"
+                            )
+
+                            .trim() !== ""
+
+                    )
+
+            },
+
+            {
+
+                teste: "Entrada progressiva ou fallback",
+
+                approved:
+
+                    animationState.revealEnabled ||
+
+                    elements.every(element =>
+
+                        element.dataset.revealed ===
+                            "true"
+
+                    )
+
+            },
+
+            {
+
+                teste: "Interação mobile inicializada",
+
+                approved:
+                    animationState.touchEnabled
+
+            },
+
+            {
+
+                teste: "Seis cards preparados para toque",
+
+                approved:
+
+                    allSix(cards, card =>
+
+                        animationState.touchCards
+
+                            .has(card)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Chamada comercial preservada",
+
+                approved: Boolean(cta)
+
+            },
+
+            {
+
+                teste: "Transição da chamada comercial",
+
+                approved: hasTransition(cta)
+
+            },
+
+            {
+
+                teste: "Preferência de movimento respeitada",
+
+                approved:
+
+                    !reducedMotion.matches ||
+
+                    elements.every(element =>
+
+                        getComputedStyle(element)
+
+                            .animationName === "none"
+
+                    )
+
+            },
+
+            {
+
+                teste: "Comando de reprodução disponível",
+
+                approved:
+
+                    typeof window.replayAnimacoes ===
+                        "function"
+
+            },
+
+            {
+
+                teste: "Links de orçamento preservados",
+
+                approved:
+
+                    allSix(buttons, button =>
+
+                        button.getAttribute("href") ===
+                            "#orcamento"
+
+                    ) &&
+
+                    Boolean(
+
+                        document.getElementById(
+                            "orcamento"
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Nenhuma rolagem horizontal",
+
+                approved:
+
+                    document.documentElement
+                        .scrollWidth <=
+
+                    document.documentElement
+                        .clientWidth + 1
+
+            }
+
+        ];
+
+
+        // ====================================
+        // RESULTADO DA AUDITORIA
+        // ====================================
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+
+            "Auditoria das animações"
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado das animações:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.log(
+
+            "Movimento reduzido:",
+
+            reducedMotion.matches
+
+                ? "ATIVADO"
+
+                : "DESATIVADO"
+
+        );
+
+
+        console.log(
+
+            "Animações executadas:",
+
+            animationState.animationRuns
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 27.10 INICIALIZAÇÃO
+    // ========================================
+
+    function initServiceAnimations() {
+
+        if (animationState.initialized) {
+
+            return;
+
+        }
+
+
+        animationState.initialized = true;
+
+
+        initServiceReveal();
+
+        initServiceTouch();
+
+
+        // Monitorar alterações de acessibilidade
+
+        if (reducedMotion.addEventListener) {
+
+            reducedMotion.addEventListener(
+
+                "change",
+
+                handleMotionPreference
+
+            );
+
+        } else if (reducedMotion.addListener) {
+
+            reducedMotion.addListener(
+
+                handleMotionPreference
+
+            );
+
+        }
+
+
+        // Comandos disponíveis no console
+
+        window.auditAnimacoes =
+
+            auditServiceAnimations;
+
+        window.replayAnimacoes =
+
+            replayServiceAnimations;
+
+
+        console.log(
+
+            "GUARDA PATRULHA | Animações 1.7.4"
+
+        );
+
+        console.log(
+
+            "Animações interativas inicializadas!"
+
+        );
+
+
+        if (document.readyState === "complete") {
+
+            auditServiceAnimations();
+
+        } else {
+
+            window.addEventListener(
+
+                "load",
+
+                auditServiceAnimations,
+
+                { once: true }
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 27.11 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initServiceAnimations,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initServiceAnimations();
+
+    }
+
+})();
+
+
+// ============================================
+// FIM DAS ANIMAÇÕES IN
  

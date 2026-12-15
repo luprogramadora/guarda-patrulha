@@ -6589,5 +6589,438 @@ html {
    GUARDA PATRULHA | Versão 1.7.4
 ========================================= */
 
+
+/* =========================================
+   29. INTEGRAÇÃO COM ORÇAMENTO
+   GUARDA PATRULHA | Versão 1.7.5
+========================================= */
+
+
+/* 29.1 CONFIRMAÇÃO DO SERVIÇO */
+
+.quote-service-confirmation {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #292929,
+            #151515
+        ) padding-box,
+
+        linear-gradient(
+            145deg,
+            #bfc3c7,
+            #454545,
+            #858b91
+        ) border-box;
+
+    box-shadow:
+
+        0 8px 20px
+        rgba(0, 0, 0, .25),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, .08);
+
+}
+
+
+/* 29.2 ESTADO OCULTO */
+
+.quote-service-confirmation[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* 29.3 ÍCONE DE CONFIRMAÇÃO */
+
+.quote-confirmation-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 52px;
+
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #858b91;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        145deg,
+        #393939,
+        #191919
+    );
+
+    color: #e5e7eb;
+
+}
+
+.quote-confirmation-icon svg {
+
+    width: 30px;
+
+    height: 30px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* 29.4 CONTEÚDO DA CONFIRMAÇÃO */
+
+.quote-confirmation-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.quote-confirmation-label {
+
+    color: #bfc3c7;
+
+    font-size: .65rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.quote-confirmation-name {
+
+    color: #ffffff;
+
+    font-family: var(--font-title);
+
+    font-size: 1.65rem;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+}
+
+.quote-confirmation-description {
+
+    color: #bfc3c7;
+
+    font-size: .75rem;
+
+    line-height: 1.6;
+
+}
+
+
+/* 29.5 CAMPO DE SERVIÇO SELECIONADO */
+
+#quote-form #servico.has-service {
+
+    border-color: #bfc3c7;
+
+    background-color: #242424;
+
+    color: #ffffff;
+
+    box-shadow:
+
+        0 0 0 2px
+        rgba(191, 195, 199, .08);
+
+}
+
+
+/* 29.6 DESTAQUE TEMPORÁRIO */
+
+@keyframes quoteServiceHighlight {
+
+    0% {
+
+        box-shadow:
+
+            0 0 0 0
+            rgba(229, 231, 235, .35);
+
+    }
+
+    50% {
+
+        box-shadow:
+
+            0 0 0 5px
+            rgba(229, 231, 235, .15);
+
+    }
+
+    100% {
+
+        box-shadow:
+
+            0 0 0 2px
+            rgba(229, 231, 235, .08);
+
+    }
+
+}
+
+#quote-form #servico.service-highlight {
+
+    animation:
+
+        quoteServiceHighlight
+        .85s ease both;
+
+}
+
+
+/* 29.7 ENTRADA DA CONFIRMAÇÃO */
+
+@keyframes quoteConfirmationReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.quote-service-confirmation.is-updated {
+
+    animation:
+
+        quoteConfirmationReveal
+        .35s ease both;
+
+}
+
+
+/* 29.8 FOCO ACESSÍVEL */
+
+#quote-form #servico:focus-visible {
+
+    outline: 2px solid #e5e7eb;
+
+    outline-offset: 3px;
+
+}
+
+
+/* 29.9 MENSAGENS PARA LEITORES DE TELA */
+
+.quote-service-announcement {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+/* 29.10 CELULARES */
+
+@media (max-width: 600px) {
+
+    .quote-service-confirmation {
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+    .quote-confirmation-icon {
+
+        width: 44px;
+
+        height: 44px;
+
+    }
+
+    .quote-confirmation-icon svg {
+
+        width: 26px;
+
+        height: 26px;
+
+    }
+
+    .quote-confirmation-name {
+
+        font-size: 1.4rem;
+
+    }
+
+    .quote-confirmation-label {
+
+        font-size: .6rem;
+
+        letter-spacing: 1px;
+
+    }
+
+}
+
+
+/* 29.11 TELAS PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .quote-service-confirmation {
+
+        padding: 12px;
+
+        gap: 10px;
+
+    }
+
+    .quote-confirmation-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .quote-confirmation-icon svg {
+
+        width: 23px;
+
+        height: 23px;
+
+    }
+
+    .quote-confirmation-name {
+
+        font-size: 1.2rem;
+
+    }
+
+    .quote-confirmation-description {
+
+        font-size: .7rem;
+
+    }
+
+}
+
+
+/* 29.12 MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quote-service-confirmation,
+
+    #quote-form #servico.service-highlight {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* 29.13 ALTO CONTRASTE */
+
+@media (forced-colors: active) {
+
+    .quote-service-confirmation,
+
+    .quote-confirmation-icon {
+
+        border: 1px solid CanvasText;
+
+    }
+
+    #quote-form #servico.has-service {
+
+        border: 2px solid Highlight;
+
+    }
+
+}
+
+
+/* =========================================
+   FIM DA INTEGRAÇÃO COM ORÇAMENTO
+   GUARDA PATRULHA | Versão 1.7.5
+========================================= */
+
+
  
 

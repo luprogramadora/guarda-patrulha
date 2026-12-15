@@ -5588,5 +5588,1290 @@ document.addEventListener("DOMContentLoaded", () => {
 // GUARDA PATRULHA | Versão 1.7.5
 // ============================================
 
+
+// ============================================
+// 29. RESPONSIVIDADE AVANÇADA
+// GUARDA PATRULHA | Versão 1.7.6
+// ============================================
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================
+    // 29.1 CONFIGURAÇÕES
+    // ========================================
+
+    const targetWidths = [
+
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1366,
+        1920
+
+    ];
+
+
+    const reports = new Map();
+
+
+    let initialized = false;
+
+
+    // ========================================
+    // 29.2 IDENTIFICAR DISPOSITIVO
+    // ========================================
+
+    function getDevice(width) {
+
+        if (width <= 360) {
+
+            return "Celular compacto";
+
+        }
+
+        if (width <= 600) {
+
+            return "Celular";
+
+        }
+
+        if (width <= 1100) {
+
+            return "Tablet ou notebook compacto";
+
+        }
+
+        if (width >= 1600) {
+
+            return "Monitor grande";
+
+        }
+
+        return "Computador ou notebook";
+
+    }
+
+
+    // ========================================
+    // 29.3 COLUNAS ESPERADAS
+    // ========================================
+
+    function getExpectedColumns(width) {
+
+        if (width <= 600) return 1;
+
+        if (width <= 1100) return 2;
+
+        return 3;
+
+    }
+
+
+    // ========================================
+    // 29.4 VERIFICAR DIMENSÕES
+    // ========================================
+
+    function isVisible(element) {
+
+        if (!element) return false;
+
+        const rect =
+
+            element.getBoundingClientRect();
+
+        const style =
+
+            getComputedStyle(element);
+
+        return (
+
+            rect.width > 0 &&
+
+            rect.height > 0 &&
+
+            style.display !== "none" &&
+
+            style.visibility !== "hidden"
+
+        );
+
+    }
+
+
+    function fitsInside(element, parent) {
+
+        if (!element || !parent) {
+
+            return false;
+
+        }
+
+        const rect =
+
+            element.getBoundingClientRect();
+
+        const parentRect =
+
+            parent.getBoundingClientRect();
+
+        const tolerance = 2;
+
+        return (
+
+            rect.left >=
+
+                parentRect.left - tolerance &&
+
+            rect.right <=
+
+                parentRect.right + tolerance
+
+        );
+
+    }
+
+
+    function fitsViewport(element, width) {
+
+        if (!element) return false;
+
+        const rect =
+
+            element.getBoundingClientRect();
+
+        return (
+
+            rect.left >= -2 &&
+
+            rect.right <= width + 2
+
+        );
+
+    }
+
+
+    function hasNoHorizontalOverflow(element) {
+
+        if (!element) return false;
+
+        return (
+
+            element.scrollWidth <=
+
+            element.clientWidth + 2
+
+        );
+
+    }
+
+
+    // ========================================
+    // 29.5 CONTAR COLUNAS REAIS
+    // ========================================
+
+    function getActualColumns(grid) {
+
+        if (!grid) return 0;
+
+        const style = getComputedStyle(grid);
+
+        if (style.display !== "grid") {
+
+            return 0;
+
+        }
+
+        const tracks =
+
+            style.gridTemplateColumns.trim();
+
+        if (!tracks || tracks === "none") {
+
+            return 0;
+
+        }
+
+        return tracks.split(/\s+/).length;
+
+    }
+
+
+    // ========================================
+    // 29.6 VERIFICAR ALINHAMENTO
+    // ========================================
+
+    function checkCardAlignment(cards, columns) {
+
+        if (
+
+            cards.length !== 6 ||
+
+            columns < 1
+
+        ) {
+
+            return false;
+
+        }
+
+        const tolerance = 3;
+
+        for (
+
+            let index = 0;
+
+            index < cards.length;
+
+            index += columns
+
+        ) {
+
+            const row = cards.slice(
+
+                index,
+
+                index + columns
+
+            );
+
+            const heights = row.map(card =>
+
+                card.offsetHeight
+
+            );
+
+            const difference =
+
+                Math.max(...heights) -
+
+                Math.min(...heights);
+
+            if (difference > tolerance) {
+
+                return false;
+
+            }
+
+        }
+
+        return true;
+
+    }
+
+
+    // ========================================
+    // 29.7 AUDITORIA RESPONSIVA
+    // ========================================
+
+    function auditResponsividade() {
+
+        const width =
+
+            document.documentElement.clientWidth;
+
+        const height =
+
+            document.documentElement.clientHeight;
+
+        const section =
+
+            document.getElementById("servicos");
+
+        const grid =
+
+            section?.querySelector(".services-grid");
+
+        const cards = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card"
+
+            )
+
+        ];
+
+        const icons = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-icon"
+
+            )
+
+        ];
+
+        const svgs = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-icon svg"
+
+            )
+
+        ];
+
+        const titles = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card h3"
+
+            )
+
+        ];
+
+        const descriptions = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-card p"
+
+            )
+
+        ];
+
+        const categories = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-category"
+
+            )
+
+        ];
+
+        const numbers = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-number"
+
+            )
+
+        ];
+
+        const features = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-features li"
+
+            )
+
+        ];
+
+        const buttons = [
+
+            ...document.querySelectorAll(
+
+                "#servicos .service-link"
+
+            )
+
+        ];
+
+        const cta =
+
+            section?.querySelector(".services-cta");
+
+        const ctaButton =
+
+            section?.querySelector(
+
+                ".services-cta-button"
+
+            );
+
+        const form =
+
+            document.getElementById("quote-form");
+
+        const select =
+
+            form?.querySelector("#servico");
+
+        const confirmation =
+
+            form?.querySelector(
+
+                ".quote-service-confirmation"
+
+            );
+
+        const fields = form
+
+            ? [
+
+                ...form.querySelectorAll(
+
+                    "input, select, textarea"
+
+                )
+
+            ]
+
+            : [];
+
+        const expectedColumns =
+
+            getExpectedColumns(width);
+
+        const actualColumns =
+
+            getActualColumns(grid);
+
+
+        // Função auxiliar para os seis cards
+
+        function allSix(items, condition) {
+
+            return (
+
+                items.length === 6 &&
+
+                items.every(condition)
+
+            );
+
+        }
+
+
+        // ====================================
+        // TESTES RESPONSIVOS
+        // ====================================
+
+        const results = [
+
+            {
+
+                teste: "Módulo inicializado",
+
+                approved: initialized
+
+            },
+
+            {
+
+                teste: "Seção de serviços visível",
+
+                approved: isVisible(section)
+
+            },
+
+            {
+
+                teste: "Grid de serviços visível",
+
+                approved: isVisible(grid)
+
+            },
+
+            {
+
+                teste: "Quantidade correta de colunas",
+
+                approved:
+
+                    actualColumns === expectedColumns
+
+            },
+
+            {
+
+                teste: "Seis cards preservados",
+
+                approved: cards.length === 6
+
+            },
+
+            {
+
+                teste: "Seis cards visíveis",
+
+                approved:
+
+                    allSix(cards, isVisible)
+
+            },
+
+            {
+
+                teste: "Cards dentro da tela",
+
+                approved:
+
+                    allSix(cards, card =>
+
+                        fitsViewport(card, width)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Cards dentro do grid",
+
+                approved:
+
+                    allSix(cards, card =>
+
+                        fitsInside(card, grid)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Cards sem excesso horizontal",
+
+                approved:
+
+                    allSix(
+
+                        cards,
+
+                        hasNoHorizontalOverflow
+
+                    )
+
+            },
+
+            {
+
+                teste: "Altura alinhada por linha",
+
+                approved:
+
+                    checkCardAlignment(
+
+                        cards,
+
+                        actualColumns
+
+                    )
+
+            },
+
+            {
+
+                teste: "Seis ícones visíveis",
+
+                approved:
+
+                    allSix(icons, isVisible)
+
+            },
+
+            {
+
+                teste: "Seis SVGs visíveis",
+
+                approved:
+
+                    allSix(svgs, isVisible)
+
+            },
+
+            {
+
+                teste: "Ícones dentro dos cards",
+
+                approved:
+
+                    allSix(icons, icon =>
+
+                        fitsInside(
+
+                            icon,
+
+                            icon.closest(".service-card")
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Títulos sem excesso horizontal",
+
+                approved:
+
+                    allSix(
+
+                        titles,
+
+                        hasNoHorizontalOverflow
+
+                    )
+
+            },
+
+            {
+
+                teste: "Descrições sem excesso horizontal",
+
+                approved:
+
+                    allSix(
+
+                        descriptions,
+
+                        hasNoHorizontalOverflow
+
+                    )
+
+            },
+
+            {
+
+                teste: "Categorias dentro dos cards",
+
+                approved:
+
+                    allSix(categories, category =>
+
+                        fitsInside(
+
+                            category,
+
+                            category.closest(".service-card")
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Numeração dentro dos cards",
+
+                approved:
+
+                    allSix(numbers, number =>
+
+                        fitsInside(
+
+                            number,
+
+                            number.closest(".service-card")
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Dezoito diferenciais preservados",
+
+                approved:
+
+                    features.length === 18
+
+            },
+
+            {
+
+                teste: "Diferenciais sem excesso horizontal",
+
+                approved:
+
+                    features.length === 18 &&
+
+                    features.every(
+
+                        hasNoHorizontalOverflow
+
+                    )
+
+            },
+
+            {
+
+                teste: "Seis botões visíveis",
+
+                approved:
+
+                    allSix(buttons, isVisible)
+
+            },
+
+            {
+
+                teste: "Botões com altura adequada",
+
+                approved:
+
+                    allSix(buttons, button =>
+
+                        button.offsetHeight >= 44
+
+                    )
+
+            },
+
+            {
+
+                teste: "Botões dentro dos cards",
+
+                approved:
+
+                    allSix(buttons, button =>
+
+                        fitsInside(
+
+                            button,
+
+                            button.closest(".service-card")
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Botões sem excesso horizontal",
+
+                approved:
+
+                    allSix(
+
+                        buttons,
+
+                        hasNoHorizontalOverflow
+
+                    )
+
+            },
+
+            {
+
+                teste: "Chamada comercial dentro da tela",
+
+                approved:
+
+                    isVisible(cta) &&
+
+                    fitsViewport(cta, width)
+
+            },
+
+            {
+
+                teste: "Botão comercial dentro da chamada",
+
+                approved:
+
+                    isVisible(ctaButton) &&
+
+                    fitsInside(ctaButton, cta)
+
+            },
+
+            {
+
+                teste: "Botão comercial com altura adequada",
+
+                approved:
+
+                    Boolean(ctaButton) &&
+
+                    ctaButton.offsetHeight >= 44
+
+            },
+
+            {
+
+                teste: "Formulário dentro da tela",
+
+                approved:
+
+                    isVisible(form) &&
+
+                    fitsViewport(form, width)
+
+            },
+
+            {
+
+                teste: "Campos dentro do formulário",
+
+                approved:
+
+                    fields.length >= 5 &&
+
+                    fields.every(field =>
+
+                        fitsInside(field, form)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Campo de serviço disponível",
+
+                approved:
+
+                    isVisible(select) &&
+
+                    select.options.length === 8
+
+            },
+
+            {
+
+                teste: "Confirmação de orçamento adaptada",
+
+                approved:
+
+                    Boolean(confirmation) &&
+
+                    (
+
+                        confirmation.hidden
+
+                            ? select?.value === ""
+
+                            : (
+
+                                fitsInside(
+
+                                    confirmation,
+
+                                    form
+
+                                ) &&
+
+                                hasNoHorizontalOverflow(
+
+                                    confirmation
+
+                                )
+
+                            )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Links de orçamento preservados",
+
+                approved:
+
+                    allSix(buttons, button =>
+
+                        button.getAttribute("href") ===
+
+                            "#orcamento"
+
+                    ) &&
+
+                    Boolean(
+
+                        document.getElementById(
+
+                            "orcamento"
+
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Nenhuma rolagem horizontal",
+
+                approved:
+
+                    document.documentElement.scrollWidth
+
+                    <= width + 1
+
+            }
+
+        ];
+
+
+        // ====================================
+        // RESULTADO
+        // ====================================
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        const report = {
+
+            width,
+
+            height,
+
+            device: getDevice(width),
+
+            columns: actualColumns,
+
+            expectedColumns,
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+
+            "Auditoria responsiva"
+
+        );
+
+
+        console.log(
+
+            "Dispositivo:",
+
+            report.device
+
+        );
+
+
+        console.log(
+
+            "Resolução:",
+
+            width + " x " + height
+
+        );
+
+
+        console.log(
+
+            "Colunas esperadas:",
+
+            expectedColumns
+
+        );
+
+
+        console.log(
+
+            "Colunas encontradas:",
+
+            actualColumns
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado responsivo:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.groupEnd();
+
+
+        return report;
+
+    }
+
+
+    // ========================================
+    // 29.8 REGISTRAR RESOLUÇÃO TESTADA
+    // ========================================
+
+    function registrarResolucao() {
+
+        const report = auditResponsividade();
+
+
+        reports.set(report.width, {
+
+            largura: report.width,
+
+            dispositivo: report.device,
+
+            colunas: report.columns,
+
+            aprovados: report.approved,
+
+            total: report.total,
+
+            resultado:
+
+                report.approved === report.total
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+        });
+
+
+        console.log(
+
+            "Resolução registrada:",
+
+            report.width + "px"
+
+        );
+
+
+        return report;
+
+    }
+
+
+    // ========================================
+    // 29.9 RELATÓRIO DAS SETE RESOLUÇÕES
+    // ========================================
+
+    function relatorioResponsivo() {
+
+        const results = targetWidths.map(width => {
+
+            const report = reports.get(width);
+
+            return {
+
+                largura: width + "px",
+
+                dispositivo: getDevice(width),
+
+                colunas: getExpectedColumns(width),
+
+                testes: report
+
+                    ? report.aprovados +
+
+                      "/" +
+
+                      report.total
+
+                    : "Não testado",
+
+                resultado: report
+
+                    ? report.resultado
+
+                    : "PENDENTE"
+
+            };
+
+        });
+
+
+        const approved = results.filter(
+
+            item => item.resultado === "APROVADO"
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+
+            "Relatório das sete resoluções"
+
+        );
+
+
+        console.table(results);
+
+
+        console.log(
+
+            "Resoluções aprovadas:",
+
+            approved + "/" + targetWidths.length
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: targetWidths.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 29.10 LIMPAR RELATÓRIO
+    // ========================================
+
+    function limparRelatorioResponsivo() {
+
+        reports.clear();
+
+        console.log(
+
+            "Relatório responsivo reiniciado."
+
+        );
+
+    }
+
+
+    // ========================================
+    // 29.11 INICIALIZAÇÃO
+    // ========================================
+
+    function initResponsiveServices() {
+
+        if (initialized) return;
+
+
+        initialized = true;
+
+
+        window.auditResponsividade =
+
+            auditResponsividade;
+
+
+        window.registrarResolucao =
+
+            registrarResolucao;
+
+
+        window.relatorioResponsivo =
+
+            relatorioResponsivo;
+
+
+        window.limparRelatorioResponsivo =
+
+            limparRelatorioResponsivo;
+
+
+        console.log(
+
+            "GUARDA PATRULHA | Responsividade 1.7.6"
+
+        );
+
+
+        console.log(
+
+            "Responsividade avançada inicializada!"
+
+        );
+
+
+        console.log(
+
+            "Sete resoluções disponíveis para teste."
+
+        );
+
+
+        if (document.readyState === "complete") {
+
+            auditResponsividade();
+
+        } else {
+
+            window.addEventListener(
+
+                "load",
+
+                auditResponsividade,
+
+                { once: true }
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 29.12 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initResponsiveServices,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initResponsiveServices();
+
+    }
+
+})();
+
+
+// ===========================================
+// FIM DA RESPONSIVIDADE AVANÇADA
+// GUARDA PATRULHA | Versão 1.7.6
+// ============================================
+
+
         
  

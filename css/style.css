@@ -5203,5 +5203,785 @@ html {
    GUARDA PATRULHA | 1.7.2
 ========================================= */
 
+/* =========================================
+   27. ACABAMENTO METÁLICO E ILUMINAÇÃO
+   GUARDA PATRULHA | Versão 1.7.3
+========================================= */
+
+
+/* 27.1 VARIÁVEIS DOS SERVIÇOS PREMIUM */
+
+.services {
+
+    --service-metal: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #c9cdd1 35%,
+        #858b91 65%,
+        #e5e7eb 100%
+    );
+
+    --service-metal-border: linear-gradient(
+        145deg,
+        #c9cdd1 0%,
+        #777777 25%,
+        #303030 55%,
+        #454545 75%,
+        #92979d 100%
+    );
+
+    --service-dark: linear-gradient(
+        145deg,
+        #303030 0%,
+        #1b1b1b 35%,
+        #111111 75%,
+        #171717 100%
+    );
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(255, 255, 255, .045),
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 80%,
+            rgba(191, 195, 199, .04),
+            transparent 40%
+        ),
+
+        #080808;
+
+}
+
+
+/* 27.2 FUNDO COM TEXTURA DISCRETA */
+
+.services::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255, 255, 255, .018) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .018) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+
+}
+
+
+/* 27.3 CARDS COM BORDA METÁLICA */
+
+.services .service-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    border: 1px solid transparent;
+
+    border-radius: 16px;
+
+    background:
+
+        var(--service-dark) padding-box,
+
+        var(--service-metal-border) border-box;
+
+    box-shadow:
+
+        0 15px 35px
+        rgba(0, 0, 0, .4),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, .08),
+
+        inset 0 -1px 0
+        rgba(0, 0, 0, .6);
+
+    overflow: hidden;
+
+}
+
+
+/* 27.4 TEXTURA DE AÇO ESCOVADO */
+
+.services .service-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background: repeating-linear-gradient(
+
+        0deg,
+
+        rgba(255, 255, 255, .025) 0px,
+
+        rgba(255, 255, 255, .025) 1px,
+
+        transparent 1px,
+
+        transparent 4px
+
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* 27.5 ILUMINAÇÃO DOS CANTOS */
+
+.services .service-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background:
+
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(255, 255, 255, .13),
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(191, 195, 199, .065),
+            transparent 40%
+        );
+
+    pointer-events: none;
+
+}
+
+
+/* 27.6 CANTOS METÁLICOS SUPERIORES */
+
+.services .service-card-header::before,
+
+.services .service-card-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+
+    width: 17px;
+
+    height: 17px;
+
+    border-top: 1px solid
+        rgba(229, 231, 235, .65);
+
+    pointer-events: none;
+
+}
+
+.services .service-card-header::before {
+
+    left: 10px;
+
+    border-left: 1px solid
+        rgba(229, 231, 235, .65);
+
+    border-top-left-radius: 5px;
+
+}
+
+.services .service-card-header::after {
+
+    right: 10px;
+
+    border-right: 1px solid
+        rgba(229, 231, 235, .65);
+
+    border-top-right-radius: 5px;
+
+}
+
+
+/* 27.7 CANTOS METÁLICOS INFERIORES */
+
+.services .service-card-footer::before,
+
+.services .service-card-footer::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 10px;
+
+    width: 17px;
+
+    height: 17px;
+
+    border-bottom: 1px solid
+        rgba(229, 231, 235, .45);
+
+    pointer-events: none;
+
+}
+
+.services .service-card-footer::before {
+
+    left: 10px;
+
+    border-left: 1px solid
+        rgba(229, 231, 235, .45);
+
+    border-bottom-left-radius: 5px;
+
+}
+
+.services .service-card-footer::after {
+
+    right: 10px;
+
+    border-right: 1px solid
+        rgba(229, 231, 235, .45);
+
+    border-bottom-right-radius: 5px;
+
+}
+
+
+/* 27.8 MOLDURA PREMIUM DOS ÍCONES */
+
+.services .service-icon {
+
+    border: 1px solid transparent;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #393939,
+            #202020 50%,
+            #111111
+        ) padding-box,
+
+        var(--service-metal-border)
+        border-box;
+
+    box-shadow:
+
+        0 8px 25px
+        rgba(0, 0, 0, .5),
+
+        inset 0 1px 2px
+        rgba(255, 255, 255, .15),
+
+        0 0 18px
+        rgba(191, 195, 199, .06);
+
+}
+
+
+/* 27.9 BRILHO DOS DESENHOS SVG */
+
+.services .service-icon svg {
+
+    color: #e5e7eb;
+
+    filter:
+
+        drop-shadow(
+            0 0 5px
+            rgba(229, 231, 235, .15)
+        )
+
+        drop-shadow(
+            0 3px 3px
+            rgba(0, 0, 0, .5)
+        );
+
+}
+
+
+/* 27.10 NUMERAÇÃO CROMADA */
+
+.services .service-number {
+
+    color: #bfc3c7;
+
+    background: var(--service-metal);
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* 27.11 CATEGORIAS METÁLICAS */
+
+.services .service-category {
+
+    background: linear-gradient(
+        145deg,
+        #303030,
+        #1b1b1b
+    );
+
+    border: 1px solid #626262;
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(255, 255, 255, .07),
+
+        0 3px 8px
+        rgba(0, 0, 0, .25);
+
+    color: #dce0e4;
+
+}
+
+
+/* 27.12 TÍTULOS E DESCRIÇÕES */
+
+.services .service-card h3 {
+
+    color: #ffffff;
+
+    text-shadow:
+
+        0 2px 5px
+        rgba(0, 0, 0, .45);
+
+}
+
+.services .service-card p {
+
+    color: #bfc3c7;
+
+}
+
+
+/* 27.13 DIVISORES CROMADOS */
+
+.services .service-divider {
+
+    width: 48px;
+
+    height: 3px;
+
+    background: var(--service-metal);
+
+    box-shadow:
+
+        0 0 9px
+        rgba(191, 195, 199, .2);
+
+}
+
+
+/* 27.14 DIFERENCIAIS ILUMINADOS */
+
+.services .service-features li {
+
+    color: #dedede;
+
+}
+
+.services .service-features li::before {
+
+    background: var(--service-metal);
+
+    box-shadow:
+
+        0 0 6px
+        rgba(229, 231, 235, .25);
+
+}
+
+
+/* 27.15 RODAPÉ DOS CARDS */
+
+.services .service-card-footer {
+
+    border-top: 1px solid
+        rgba(191, 195, 199, .18);
+
+    padding-top: 22px;
+
+}
+
+
+/* 27.16 BOTÕES METÁLICOS PREMIUM */
+
+.services .service-link {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 12px 16px;
+
+    gap: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #dce0e4 30%,
+        #bfc3c7 65%,
+        #92979d 100%
+    );
+
+    border: 1px solid #dce0e4;
+
+    border-radius: 7px;
+
+    color: #080808;
+
+    font-size: .8rem;
+
+    font-weight: 800;
+
+    box-shadow:
+
+        0 5px 15px
+        rgba(0, 0, 0, .35),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, .8);
+
+}
+
+.services .service-link span {
+
+    color: #080808;
+
+    font-size: 1.5rem;
+
+    flex-shrink: 0;
+
+}
+
+
+/* 27.17 REFLEXO DOS BOTÕES */
+
+.services .service-link::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+
+        115deg,
+
+        transparent 25%,
+
+        rgba(255, 255, 255, .35) 45%,
+
+        transparent 65%
+
+    );
+
+    pointer-events: none;
+
+}
+
+.services .service-link:hover {
+
+    color: #080808;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e5e7eb,
+        #bfc3c7
+    );
+
+}
+
+
+/* 27.18 CHAMADA COMERCIAL PREMIUM */
+
+.services .services-cta {
+
+    position: relative;
+
+    isolation: isolate;
+
+    border: 1px solid transparent;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #292929,
+            #111111 65%,
+            #202020
+        ) padding-box,
+
+        var(--service-metal-border)
+        border-box;
+
+    border-radius: 16px;
+
+    box-shadow:
+
+        0 15px 40px
+        rgba(0, 0, 0, .4);
+
+}
+
+.services .services-cta::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background: radial-gradient(
+
+        ellipse at 0% 0%,
+
+        rgba(255, 255, 255, .09),
+
+        transparent 55%
+
+    );
+
+    pointer-events: none;
+
+}
+
+.services .services-cta h3 {
+
+    color: #ffffff;
+
+}
+
+.services .services-cta p {
+
+    color: #bfc3c7;
+
+}
+
+.services .services-cta-button {
+
+    background: var(--service-metal);
+
+    color: #080808;
+
+    border: 1px solid #dce0e4;
+
+    box-shadow:
+
+        0 6px 20px
+        rgba(0, 0, 0, .3);
+
+}
+
+
+/* 27.19 ESTADO VISUAL DOS CARDS */
+
+.services .service-card:hover {
+
+    transform: none;
+
+    border-color: transparent;
+
+    box-shadow:
+
+        0 15px 35px
+        rgba(0, 0, 0, .4),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, .08),
+
+        inset 0 -1px 0
+        rgba(0, 0, 0, .6);
+
+}
+
+
+/* 27.20 ACESSIBILIDADE */
+
+.services .service-link:focus-visible,
+
+.services .services-cta-button:focus-visible {
+
+    outline: 2px solid #ffffff;
+
+    outline-offset: 4px;
+
+}
+
+
+/* 27.21 CELULARES */
+
+@media (max-width: 600px) {
+
+    .services .service-card {
+
+        border-radius: 14px;
+
+    }
+
+    .services .service-link {
+
+        min-height: 48px;
+
+        padding: 12px 14px;
+
+    }
+
+    .services .services-cta {
+
+        border-radius: 14px;
+
+    }
+
+    .services .services-cta-button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* 27.22 TELAS PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .services .service-card-header::before,
+
+    .services .service-card-header::after,
+
+    .services .service-card-footer::before,
+
+    .services .service-card-footer::after {
+
+        width: 12px;
+
+        height: 12px;
+
+    }
+
+    .services .service-link {
+
+        font-size: .75rem;
+
+    }
+
+}
+
+
+/* 27.23 ALTO CONTRASTE */
+
+@media (forced-colors: active) {
+
+    .services .service-card,
+
+    .services .service-icon,
+
+    .services .services-cta {
+
+        border: 1px solid CanvasText;
+
+    }
+
+    .services .service-number {
+
+        background: none;
+
+        color: CanvasText;
+
+        -webkit-text-fill-color: currentColor;
+
+    }
+
+    .services .service-link,
+
+    .services .services-cta-button {
+
+        border: 1px solid ButtonText;
+
+        color: ButtonText;
+
+    }
+
+}
+
+
+/* =========================================
+   FIM DO ACABAMENTO METÁLICO
+   GUARDA PATRULHA | Versão 1.7.3
+========================================= */
+   
  
 

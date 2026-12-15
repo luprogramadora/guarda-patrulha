@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.7.2
+// Versão 1.7.3
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.7.2");
+    console.log("GUARDA PATRULHA | Versão 1.7.3");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
@@ -2036,4 +2036,630 @@ document.addEventListener("DOMContentLoaded", () => {
 // FIM DOS ÍCONES PERSONALIZADOS
 // GUARDA PATRULHA | 1.7.2
 // ============================================
-                      
+ 
+// ============================================
+// 26. AUDITORIA DO ACABAMENTO METÁLICO
+// GUARDA PATRULHA | Versão 1.7.3
+// ============================================
+
+(function () {
+
+    "use strict";
+
+
+    // ========================================
+    // 26.1 AUDITORIA PREMIUM
+    // ========================================
+
+    function auditAcabamentoMetalico() {
+
+        const section =
+            document.querySelector("#servicos");
+
+        const cards = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-card"
+            )
+
+        ];
+
+        const icons = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-icon"
+            )
+
+        ];
+
+        const buttons = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-link"
+            )
+
+        ];
+
+        const numbers = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-number"
+            )
+
+        ];
+
+        const categories = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-category"
+            )
+
+        ];
+
+        const dividers = [
+
+            ...document.querySelectorAll(
+                "#servicos .service-divider"
+            )
+
+        ];
+
+        const cta =
+            document.querySelector(".services-cta");
+
+
+        // ====================================
+        // 26.2 FUNÇÕES AUXILIARES
+        // ====================================
+
+        function hasGradient(element, pseudo = null) {
+
+            if (!element) return false;
+
+            return getComputedStyle(
+                element,
+                pseudo
+            ).backgroundImage.includes("gradient");
+
+        }
+
+
+        function hasShadow(element) {
+
+            if (!element) return false;
+
+            return getComputedStyle(
+                element
+            ).boxShadow !== "none";
+
+        }
+
+
+        function allSix(elements, condition) {
+
+            return (
+
+                elements.length === 6 &&
+
+                elements.every(condition)
+
+            );
+
+        }
+
+
+        function hasMetalCorner(element, pseudo) {
+
+            if (!element) return false;
+
+            const style =
+                getComputedStyle(element, pseudo);
+
+            return (
+
+                style.content !== "none" &&
+
+                parseFloat(style.width) > 0 &&
+
+                parseFloat(style.height) > 0 &&
+
+                style.pointerEvents === "none"
+
+            );
+
+        }
+
+
+        // ====================================
+        // 26.3 TESTES AUTOMÁTICOS
+        // ====================================
+
+        const results = [
+
+            {
+
+                teste: "Seção premium encontrada",
+
+                approved: Boolean(section)
+
+            },
+
+            {
+
+                teste: "Seis cards preservados",
+
+                approved: cards.length === 6
+
+            },
+
+            {
+
+                teste: "Fundo premium aplicado",
+
+                approved: hasGradient(section)
+
+            },
+
+            {
+
+                teste: "Textura da seção aplicada",
+
+                approved:
+                    hasGradient(section, "::before")
+
+            },
+
+            {
+
+                teste: "Gradientes metálicos dos cards",
+
+                approved:
+                    allSix(cards, card =>
+                        hasGradient(card)
+                    )
+
+            },
+
+            {
+
+                teste: "Bordas metálicas dos cards",
+
+                approved:
+                    allSix(cards, card => {
+
+                        const style =
+                            getComputedStyle(card);
+
+                        return (
+
+                            parseFloat(
+                                style.borderTopWidth
+                            ) > 0 &&
+
+                            style.backgroundImage
+                                .includes("gradient") &&
+
+                            style.backgroundClip
+                                .includes("border-box")
+
+                        );
+
+                    })
+
+            },
+
+            {
+
+                teste: "Textura de aço escovado",
+
+                approved:
+                    allSix(cards, card =>
+
+                        getComputedStyle(
+                            card,
+                            "::before"
+                        ).backgroundImage.includes(
+                            "repeating-linear-gradient"
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Iluminação dos cards",
+
+                approved:
+                    allSix(cards, card =>
+
+                        getComputedStyle(
+                            card,
+                            "::after"
+                        ).backgroundImage.includes(
+                            "radial-gradient"
+                        )
+
+                    )
+
+            },
+
+            {
+
+                teste: "Sombras dos cards",
+
+                approved:
+                    allSix(cards, hasShadow)
+
+            },
+
+            {
+
+                teste: "Cantos metálicos superiores",
+
+                approved:
+                    allSix(cards, card => {
+
+                        const header =
+                            card.querySelector(
+                                ".service-card-header"
+                            );
+
+                        return (
+
+                            hasMetalCorner(
+                                header,
+                                "::before"
+                            ) &&
+
+                            hasMetalCorner(
+                                header,
+                                "::after"
+                            )
+
+                        );
+
+                    })
+
+            },
+
+            {
+
+                teste: "Cantos metálicos inferiores",
+
+                approved:
+                    allSix(cards, card => {
+
+                        const footer =
+                            card.querySelector(
+                                ".service-card-footer"
+                            );
+
+                        return (
+
+                            hasMetalCorner(
+                                footer,
+                                "::before"
+                            ) &&
+
+                            hasMetalCorner(
+                                footer,
+                                "::after"
+                            )
+
+                        );
+
+                    })
+
+            },
+
+            {
+
+                teste: "Molduras premium dos ícones",
+
+                approved:
+                    allSix(icons, icon =>
+
+                        hasGradient(icon) &&
+
+                        hasShadow(icon)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Brilho dos desenhos SVG",
+
+                approved:
+                    allSix(icons, icon => {
+
+                        const svg =
+                            icon.querySelector("svg");
+
+                        return Boolean(
+
+                            svg &&
+
+                            getComputedStyle(svg)
+                                .filter.includes(
+                                    "drop-shadow"
+                                )
+
+                        );
+
+                    })
+
+            },
+
+            {
+
+                teste: "Numeração cromada",
+
+                approved:
+                    allSix(numbers, number =>
+                        hasGradient(number)
+                    )
+
+            },
+
+            {
+
+                teste: "Categorias metálicas",
+
+                approved:
+                    allSix(categories, category =>
+                        hasGradient(category)
+                    )
+
+            },
+
+            {
+
+                teste: "Divisores cromados",
+
+                approved:
+                    allSix(dividers, divider =>
+                        hasGradient(divider)
+                    )
+
+            },
+
+            {
+
+                teste: "Seis botões metálicos",
+
+                approved:
+                    allSix(buttons, button =>
+
+                        hasGradient(button) &&
+
+                        hasShadow(button)
+
+                    )
+
+            },
+
+            {
+
+                teste: "Reflexos dos botões",
+
+                approved:
+                    allSix(buttons, button =>
+                        hasGradient(
+                            button,
+                            "::before"
+                        )
+                    )
+
+            },
+
+            {
+
+                teste: "Botões com altura adequada",
+
+                approved:
+                    allSix(buttons, button =>
+
+                        button
+                            .getBoundingClientRect()
+                            .height >= 44
+
+                    )
+
+            },
+
+            {
+
+                teste: "Chamada comercial premium",
+
+                approved:
+
+                    hasGradient(cta) &&
+
+                    hasShadow(cta)
+
+            },
+
+            {
+
+                teste: "Links de orçamento preservados",
+
+                approved:
+                    allSix(buttons, button =>
+
+                        button.getAttribute("href") ===
+                        "#orcamento"
+
+                    ) &&
+
+                    Boolean(
+                        document.getElementById(
+                            "orcamento"
+                        )
+                    )
+
+            },
+
+            {
+
+                teste: "Nenhuma rolagem horizontal",
+
+                approved:
+
+                    document.documentElement
+                        .scrollWidth <=
+
+                    document.documentElement
+                        .clientWidth + 1
+
+            }
+
+        ];
+
+
+        // ====================================
+        // 26.4 RESULTADO
+        // ====================================
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        console.group(
+
+            "GUARDA PATRULHA | " +
+            "Auditoria do acabamento metálico"
+
+        );
+
+
+        console.table(
+
+            results.map(item => ({
+
+                teste: item.teste,
+
+                resultado: item.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+
+        console.log(
+
+            "Resultado do acabamento metálico:",
+
+            approved + "/" + results.length
+
+        );
+
+
+        console.log(
+
+            "Largura da tela:",
+
+            document.documentElement.clientWidth
+
+        );
+
+
+        console.groupEnd();
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 26.5 INICIALIZAÇÃO
+    // ========================================
+
+    function initMetallicServices() {
+
+        window.auditMetalico =
+            auditAcabamentoMetalico;
+
+        console.log(
+
+            "GUARDA PATRULHA | " +
+            "Acabamento metálico 1.7.3"
+
+        );
+
+        console.log(
+
+            "Auditoria do acabamento " +
+            "metálico inicializada!"
+
+        );
+
+        if (document.readyState === "complete") {
+
+            auditAcabamentoMetalico();
+
+        } else {
+
+            window.addEventListener(
+
+                "load",
+
+                auditAcabamentoMetalico,
+
+                { once: true }
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 26.6 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initMetallicServices,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initMetallicServices();
+
+    }
+
+})();
+
+
+// ============================================
+// FIM DO ACABAMENTO METÁLICO
+// GUARDA PATRULHA | Versão 1.7.3
+// ============================================
+ 

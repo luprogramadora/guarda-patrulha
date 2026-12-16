@@ -8422,5 +8422,552 @@ document.addEventListener("DOMContentLoaded", () => {
 // GUARDA PATRULHA | Versão 1.7.7
 // ============================================
 
-        
+  
+// ========================================
+// 31. NOSSA EQUIPE
+// Recuperação 1.8.1.3
+// ========================================
+
+;(() => {
+
+    let initialized = false;
+
+
+    // ====================================
+    // 31.1 AUDITORIA DA EQUIPE
+    // ====================================
+
+    function auditEquipe() {
+
+        const section =
+            document.querySelector("#equipe");
+
+        const q = selector =>
+            section?.querySelector(selector);
+
+        const all = selector => [
+            ...(section?.querySelectorAll(selector) || [])
+        ];
+
+        const visible = element =>
+
+            Boolean(element) &&
+
+            element.getBoundingClientRect().width > 0 &&
+
+            element.getBoundingClientRect().height > 0 &&
+
+            getComputedStyle(element).visibility !== "hidden";
+
+        const cards = all(".team-value-card");
+
+        const width =
+            document.documentElement.clientWidth;
+
+        const grid = q(".team-grid");
+
+        const columns = grid
+            ? getComputedStyle(grid)
+                .gridTemplateColumns.split(" ").length
+            : 0;
+
+        const logo = q(".team-photo-caption img");
+
+        const results = [];
+
+
+        function add(teste, approved) {
+
+            results.push({
+
+                teste,
+
+                approved: Boolean(approved),
+
+                resultado: approved
+                    ? "APROVADO"
+                    : "REVISAR"
+
+            });
+
+        }
+
+
+        // ================================
+        // TESTE 01
+        // ================================
+
+        add(
+            "Módulo inicializado",
+            initialized
+        );
+
+
+        // TESTE 02
+
+        add(
+            "Seção equipe",
+            section
+        );
+
+
+        // TESTE 03
+
+        add(
+            "ID único",
+            document.querySelectorAll("#equipe").length === 1
+        );
+
+
+        // TESTE 04
+
+        add(
+            "Cabeçalho visível",
+            visible(q(".team-heading"))
+        );
+
+
+        // TESTE 05
+
+        add(
+            "Título",
+            q("h2")?.textContent.trim() === "Nossa equipe"
+        );
+
+
+        // TESTE 06
+
+        add(
+            "Apresentação",
+            visible(q(".team-presentation"))
+        );
+
+
+        // TESTE 07
+
+        add(
+            "Moldura",
+            visible(q(".team-photo-frame"))
+        );
+
+
+        // TESTE 08
+
+        add(
+            "Espaço para fotografia",
+            visible(q(".team-photo-placeholder"))
+        );
+
+
+        // TESTE 09
+
+        add(
+            "Quatro cantos",
+            all(".team-corner").length === 4
+        );
+
+
+        // TESTE 10
+
+        add(
+            "Logo oficial",
+            logo?.getAttribute("src") ===
+                "img/logo-oficial.png"
+        );
+
+
+        // TESTE 11
+
+        add(
+            "Texto alternativo",
+            logo?.alt.trim()
+        );
+
+
+        // TESTE 12
+
+        add(
+            "Conteúdo institucional",
+            visible(q(".team-content"))
+        );
+
+
+        // TESTE 13
+
+        add(
+            "Título institucional",
+
+            q(".team-title")?.textContent.includes(
+                "Profissionais comprometidos"
+            )
+        );
+
+
+        // TESTE 14
+
+        add(
+            "Três parágrafos",
+            all(".team-content > p").length === 3
+        );
+
+
+        // TESTE 15
+
+        add(
+            "Atendimento 24 horas",
+
+            visible(q(".team-availability")) &&
+
+            q(".team-availability").textContent.includes(
+                "Atendimento 24 horas"
+            )
+        );
+
+
+        // TESTE 16
+
+        add(
+            "Nossos valores",
+            visible(q(".team-values-heading"))
+        );
+
+
+        // TESTE 17
+
+        add(
+            "Quatro cards",
+            cards.length === 4
+        );
+
+
+        // TESTE 18
+
+        add(
+            "Ordem dos valores",
+
+            cards.map(card =>
+                card.dataset.teamValue
+            ).join(",") ===
+
+            "responsabilidade,equipe,disponibilidade,presenca"
+        );
+
+
+        // TESTE 19
+
+        add(
+            "Quatro SVG visíveis",
+
+            all(".team-value-icon svg").length === 4 &&
+
+            all(".team-value-icon svg").every(visible)
+        );
+
+
+        // TESTE 20
+
+        add(
+            "Numeração",
+
+            all(".team-value-number").map(element =>
+                element.textContent.trim()
+            ).join(",") === "01,02,03,04"
+        );
+
+
+        // TESTE 21
+
+        add(
+            "Títulos dos cards",
+
+            cards.length === 4 &&
+
+            cards.every(card =>
+                card.querySelector("h4")?.textContent.trim()
+            )
+        );
+
+
+        // TESTE 22
+
+        add(
+            "Descrições",
+
+            cards.length === 4 &&
+
+            cards.every(card =>
+                card.querySelector("p")?.textContent.trim()
+            )
+        );
+
+
+        // TESTE 23
+
+        add(
+            "Gradientes",
+
+            cards.length === 4 &&
+
+            cards.every(card =>
+
+                getComputedStyle(card)
+                    .backgroundImage.includes("gradient")
+
+            )
+        );
+
+
+        // TESTE 24
+
+        const expectedColumns =
+
+            width <= 600
+                ? 1
+                : width <= 1100
+                    ? 2
+                    : 4;
+
+        add(
+            "Colunas responsivas",
+            columns === expectedColumns
+        );
+
+
+        // TESTE 25
+
+        add(
+            "Cards sem excesso horizontal",
+
+            cards.length === 4 &&
+
+            cards.every(card =>
+
+                card.scrollWidth <= card.clientWidth + 2
+
+            )
+        );
+
+
+        // TESTE 26
+
+        add(
+            "Chamada comercial",
+            visible(q(".team-cta"))
+        );
+
+
+        // TESTE 27
+
+        add(
+            "Link para serviços",
+
+            q(".team-cta-button")?.getAttribute("href") ===
+                "#servicos" &&
+
+            document.querySelector("#servicos")
+        );
+
+
+        // TESTE 28
+
+        add(
+            "Link do menu",
+
+            document.querySelector(
+                '#nav a[href="#equipe"]'
+            )
+        );
+
+
+        // TESTE 29
+
+        add(
+            "Link do rodapé",
+
+            document.querySelector(
+                '#footer a[href="#equipe"]'
+            )
+        );
+
+
+        // TESTE 30
+
+        add(
+            "Seis serviços preservados",
+
+            document.querySelectorAll(
+                "#servicos .service-card"
+            ).length === 6
+        );
+
+
+        // TESTE 31
+
+        add(
+            "Frota preservada",
+
+            document.querySelector("#frota")
+        );
+
+
+        // TESTE 32
+
+        add(
+            "Sem rolagem horizontal",
+
+            document.documentElement.scrollWidth <= width + 1
+        );
+
+
+        // ================================
+        // RESULTADO FINAL
+        // ================================
+
+        const approved = results.filter(
+            result => result.approved
+        ).length;
+
+        console.group(
+            "GUARDA PATRULHA | Auditoria da equipe"
+        );
+
+        console.table(results);
+
+        console.log(
+            "Largura da tela:",
+            width + "px"
+        );
+
+        console.log(
+            "Colunas esperadas:",
+            expectedColumns
+        );
+
+        console.log(
+            "Colunas encontradas:",
+            columns
+        );
+
+        console.log(
+            "Resultado da equipe:",
+            approved + "/" + results.length
+        );
+
+        if (approved === results.length) {
+
+            console.log(
+                "TODOS OS TESTES DA EQUIPE APROVADOS!"
+            );
+
+        } else {
+
+            console.warn(
+                "Existem testes da equipe para revisar."
+            );
+
+        }
+
+        console.groupEnd();
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            width,
+
+            columns,
+
+            results
+
+        };
+
+    }
+
+
+    // ====================================
+    // 31.2 DIAGNÓSTICO DA EQUIPE
+    // ====================================
+
+    function diagnosticoEquipe() {
+
+        const report = auditEquipe();
+
+        const failures = report.results.filter(
+            result => !result.approved
+        );
+
+        if (failures.length === 0) {
+
+            console.log(
+                "Nenhuma falha encontrada na equipe!"
+            );
+
+        } else {
+
+            console.table(failures);
+
+        }
+
+        return report;
+
+    }
+
+
+    // ====================================
+    // 31.3 INICIALIZAÇÃO
+    // ====================================
+
+    function initTeam() {
+
+        if (initialized) return;
+
+        initialized = true;
+
+        window.auditEquipe = auditEquipe;
+
+        window.diagnosticoEquipe = diagnosticoEquipe;
+
+        console.log(
+            "GUARDA PATRULHA | Equipe 1.8.1.3"
+        );
+
+        console.log(
+            "Estrutura profissional da equipe inicializada!"
+        );
+
+        console.log(
+            "Valores institucionais disponíveis:",
+
+            document.querySelectorAll(
+                "#equipe .team-value-card"
+            ).length
+        );
+
+        auditEquipe();
+
+    }
+
+
+    // ====================================
+    // 31.4 CARREGAMENTO SEGURO
+    // ====================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initTeam,
+            { once: true }
+        );
+
+    } else {
+
+        initTeam();
+
+    }
+
+})();
+      
  

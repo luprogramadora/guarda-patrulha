@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.7.5
+// Versão 1.7.7
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.7.5");
+    console.log("GUARDA PATRULHA | Versão 1.7.7");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
@@ -6872,6 +6872,1555 @@ document.addEventListener("DOMContentLoaded", () => {
 // GUARDA PATRULHA | Versão 1.7.6
 // ============================================
 
+
+// ============================================
+// 30. CENTRAL DE AUDITORIA DOS SERVIÇOS
+// GUARDA PATRULHA | Versão 1.7.7
+// ============================================
+
+(function () {
+
+    "use strict";
+
+    const VERSION = "1.7.7";
+
+    let initialized = false;
+
+    let running = false;
+
+    let lastReport = null;
+
+
+    // ========================================
+    // 30.1 SERVIÇOS OFICIAIS
+    // ========================================
+
+    const officialServices = [
+
+        {
+            key: "residencial",
+            name: "Ronda residencial",
+            number: "01"
+        },
+
+        {
+            key: "comercial",
+            name: "Ronda comercial",
+            number: "02"
+        },
+
+        {
+            key: "noturna",
+            name: "Ronda noturna",
+            number: "03"
+        },
+
+        {
+            key: "rural",
+            name: "Ronda rural",
+            number: "04"
+        },
+
+        {
+            key: "alarmes",
+            name: "Monitoramento de alarmes",
+            number: "05"
+        },
+
+        {
+            key: "atendimento",
+            name: "Atendimento 24 horas",
+            number: "06"
+        }
+
+    ];
+
+
+    // ========================================
+    // 30.2 AUDITORIAS EXISTENTES
+    // ========================================
+
+    const auditModules = [
+
+        {
+            name: "Estrutura dos serviços",
+            command: "auditServicos",
+            expected: 12
+        },
+
+        {
+            name: "Ícones personalizados",
+            command: "auditIcones",
+            expected: 18
+        },
+
+        {
+            name: "Acabamento metálico",
+            command: "auditMetalico",
+            expected: 22
+        },
+
+        {
+            name: "Animações interativas",
+            command: "auditAnimacoes",
+            expected: 22
+        },
+
+        {
+            name: "Integração com orçamento",
+            command: "auditOrcamento",
+            expected: 25
+        },
+
+        {
+            name: "Seleções de orçamento",
+            command: "testarSelecoesOrcamento",
+            expected: 12
+        },
+
+        {
+            name: "Auditoria visual geral",
+            command: "auditGuardaPatrulha",
+            expected: 20
+        },
+
+        {
+            name: "Responsividade avançada",
+            command: "auditResponsividade",
+            expected: 32
+        }
+
+    ];
+
+
+    // ========================================
+    // 30.3 FUNÇÕES AUXILIARES
+    // ========================================
+
+    function normalizeText(value) {
+
+        return String(value || "")
+
+            .normalize("NFD")
+
+            .replace(/[\u0300-\u036f]/g, "")
+
+            .replace(/\s+/g, " ")
+
+            .trim()
+
+            .toLowerCase();
+
+    }
+
+
+    function query(selector) {
+
+        return document.querySelector(selector);
+
+    }
+
+
+    function queryAll(selector) {
+
+        return Array.from(
+
+            document.querySelectorAll(selector)
+
+        );
+
+    }
+
+
+    // ========================================
+    // 30.4 CAPTURAR ESTADO DO FORMULÁRIO
+    // ========================================
+
+    function captureFormState() {
+
+        const form = query("#quote-form");
+
+        if (!form) return null;
+
+        return Array.from(
+
+            form.querySelectorAll(
+
+                "input, select, textarea"
+
+            )
+
+        ).map(field => ({
+
+            element: field,
+
+            id: field.id,
+
+            value: field.value,
+
+            checked: field.checked
+
+        }));
+
+    }
+
+
+    // ========================================
+    // 30.5 VERIFICAR PRESERVAÇÃO DOS DADOS
+    // ========================================
+
+    function compareFormState(snapshot) {
+
+        if (!snapshot) return false;
+
+        return snapshot.every(item =>
+
+            item.element.isConnected &&
+
+            item.element.value === item.value &&
+
+            item.element.checked === item.checked
+
+        );
+
+    }
+
+
+    // ========================================
+    // 30.6 RESTAURAR DADOS SE NECESSÁRIO
+    // ========================================
+
+    function restoreFormState(snapshot) {
+
+        if (!snapshot) return;
+
+        snapshot.forEach(item => {
+
+            if (!item.element.isConnected) {
+
+                return;
+
+            }
+
+            if (item.element.type === "file") {
+
+                return;
+
+            }
+
+            item.element.value = item.value;
+
+            if (typeof item.checked === "boolean") {
+
+                item.element.checked = item.checked;
+
+            }
+
+        });
+
+        const select = query("#quote-form #servico");
+
+        if (select) {
+
+            select.dispatchEvent(
+
+                new Event("change", {
+
+                    bubbles: true
+
+                })
+
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 30.7 VERIFICAR IDS DUPLICADOS
+    // ========================================
+
+    function findDuplicateIds() {
+
+        const ids = new Map();
+
+        queryAll("[id]").forEach(element => {
+
+            if (!element.id) return;
+
+            ids.set(
+
+                element.id,
+
+                (ids.get(element.id) || 0) + 1
+
+            );
+
+        });
+
+        return Array.from(ids.entries())
+
+            .filter(([, count]) => count > 1)
+
+            .map(([id, count]) => ({
+
+                id,
+
+                quantidade: count
+
+            }));
+
+    }
+
+
+    // ========================================
+    // 30.8 VERIFICAR LINKS INTERNOS
+    // ========================================
+
+    function findInvalidLinks() {
+
+        return queryAll('a[href^="#"]')
+
+            .filter(link => {
+
+                const href =
+
+                    link.getAttribute("href");
+
+                if (!href || href === "#") {
+
+                    return false;
+
+                }
+
+                try {
+
+                    const id = decodeURIComponent(
+
+                        href.substring(1)
+
+                    );
+
+                    return !document.getElementById(id);
+
+                } catch (error) {
+
+                    return true;
+
+                }
+
+            })
+
+            .map(link => ({
+
+                texto: link.textContent.trim(),
+
+                destino: link.getAttribute("href")
+
+            }));
+
+    }
+
+
+    // ========================================
+    // 30.9 EXECUTAR AUDITORIA INDIVIDUAL
+    // ========================================
+
+    function executeModule(module) {
+
+        const auditFunction = window[module.command];
+
+        if (typeof auditFunction !== "function") {
+
+            return {
+
+                modulo: module.name,
+
+                comando: module.command,
+
+                aprovados: 0,
+
+                total: module.expected,
+
+                resultado: "NÃO ENCONTRADO",
+
+                falhas: [
+
+                    "Função não disponível: " +
+
+                    module.command
+
+                ]
+
+            };
+
+        }
+
+        try {
+
+            const result = auditFunction();
+
+            const validResult =
+
+                result &&
+
+                Number.isInteger(result.approved) &&
+
+                Number.isInteger(result.total) &&
+
+                result.approved >= 0 &&
+
+                result.total > 0 &&
+
+                result.approved <= result.total;
+
+            if (!validResult) {
+
+                throw new Error(
+
+                    "A auditoria não retornou um relatório válido."
+
+                );
+
+            }
+
+            const failures = Array.isArray(result.results)
+
+                ? result.results
+
+                    .filter(item => item.approved === false)
+
+                    .map(item =>
+
+                        item.teste ||
+
+                        item.test ||
+
+                        item.name ||
+
+                        "Teste não aprovado"
+
+                    )
+
+                : [];
+
+            if (result.total !== module.expected) {
+
+                failures.push(
+
+                    "Quantidade de testes diferente da esperada."
+
+                );
+
+            }
+
+            const passed =
+
+                result.approved === result.total &&
+
+                result.total === module.expected;
+
+            return {
+
+                modulo: module.name,
+
+                comando: module.command,
+
+                aprovados: result.approved,
+
+                total: result.total,
+
+                resultado: passed
+
+                    ? "APROVADO"
+
+                    : "REVISAR",
+
+                falhas: failures
+
+            };
+
+        } catch (error) {
+
+            return {
+
+                modulo: module.name,
+
+                comando: module.command,
+
+                aprovados: 0,
+
+                total: module.expected,
+
+                resultado: "ERRO",
+
+                falhas: [
+
+                    error.message || String(error)
+
+                ]
+
+            };
+
+        }
+
+    }
+
+
+    // ========================================
+    // 30.10 TESTES FINAIS COMPLEMENTARES
+    // ========================================
+
+    function runFinalChecks(formPreserved) {
+
+        const section = query("#servicos");
+
+        const cards = queryAll(
+
+            "#servicos .service-card"
+
+        );
+
+        const form = query("#quote-form");
+
+        const select = query("#quote-form #servico");
+
+        const options = select
+
+            ? Array.from(select.options)
+
+            : [];
+
+        const duplicateIds = findDuplicateIds();
+
+        const invalidLinks = findInvalidLinks();
+
+        const expectedKeys = officialServices.map(
+
+            service => service.key
+
+        );
+
+        const actualKeys = cards.map(
+
+            card => card.dataset.service
+
+        );
+
+        const results = [];
+
+
+        function addTest(name, approved, detail = "") {
+
+            results.push({
+
+                teste: name,
+
+                approved: Boolean(approved),
+
+                detalhe: detail
+
+            });
+
+        }
+
+
+        // TESTE 01
+
+        addTest(
+
+            "Central de auditoria inicializada",
+
+            initialized
+
+        );
+
+
+        // TESTE 02
+
+        addTest(
+
+            "Seção de serviços preservada",
+
+            Boolean(section)
+
+        );
+
+
+        // TESTE 03
+
+        addTest(
+
+            "Seis cards oficiais presentes",
+
+            cards.length === 6
+
+        );
+
+
+        // TESTE 04
+
+        addTest(
+
+            "Identificadores únicos",
+
+            actualKeys.length === 6 &&
+
+            new Set(actualKeys).size === 6
+
+        );
+
+
+        // TESTE 05
+
+        addTest(
+
+            "Identificadores oficiais corretos",
+
+            expectedKeys.every(key =>
+
+                actualKeys.includes(key)
+
+            )
+
+        );
+
+
+        // TESTE 06
+
+        addTest(
+
+            "Ordem oficial dos serviços",
+
+            actualKeys.join(",") ===
+
+            expectedKeys.join(",")
+
+        );
+
+
+        // TESTES 07 A 12
+
+        officialServices.forEach(service => {
+
+            const card = cards.find(item =>
+
+                item.dataset.service === service.key
+
+            );
+
+            const title = card?.querySelector("h3");
+
+            const number = card?.querySelector(
+
+                ".service-number"
+
+            );
+
+            const icon = card?.querySelector(
+
+                ".service-icon"
+
+            );
+
+            const link = card?.querySelector(
+
+                ".service-link"
+
+            );
+
+            const option = options.find(item =>
+
+                item.value === service.key
+
+            );
+
+            addTest(
+
+                "Integridade: " + service.name,
+
+                Boolean(card) &&
+
+                normalizeText(title?.textContent) ===
+
+                    normalizeText(service.name) &&
+
+                number?.textContent.trim() ===
+
+                    service.number &&
+
+                Boolean(icon?.querySelector("svg")) &&
+
+                link?.getAttribute("href") ===
+
+                    "#orcamento" &&
+
+                Boolean(option) &&
+
+                normalizeText(option?.textContent) ===
+
+                    normalizeText(service.name)
+
+            );
+
+        });
+
+
+        // TESTE 13
+
+        addTest(
+
+            "Nenhum ID duplicado",
+
+            duplicateIds.length === 0,
+
+            JSON.stringify(duplicateIds)
+
+        );
+
+
+        // TESTE 14
+
+        addTest(
+
+            "Nenhum link interno inválido",
+
+            invalidLinks.length === 0,
+
+            JSON.stringify(invalidLinks)
+
+        );
+
+
+        // TESTE 15
+
+        addTest(
+
+            "Formulário único",
+
+            queryAll("#quote-form").length === 1
+
+        );
+
+
+        // TESTE 16
+
+        addTest(
+
+            "Campo de serviço único",
+
+            queryAll("#servico").length === 1 &&
+
+            Boolean(select)
+
+        );
+
+
+        // TESTE 17
+
+        addTest(
+
+            "Oito opções disponíveis",
+
+            options.length === 8
+
+        );
+
+
+        // TESTE 18
+
+        addTest(
+
+            "Opções sem duplicação",
+
+            options.length === 8 &&
+
+            new Set(
+
+                options.map(option => option.value)
+
+            ).size === 8
+
+        );
+
+
+        // TESTE 19
+
+        addTest(
+
+            "Confirmação visual única",
+
+            queryAll(
+
+                "#quote-service-confirmation"
+
+            ).length === 1
+
+        );
+
+
+        // TESTE 20
+
+        addTest(
+
+            "Chamada comercial preservada",
+
+            Boolean(
+
+                query(
+
+                    "#servicos .services-cta-button" +
+
+                    '[href="#orcamento"]'
+
+                )
+
+            )
+
+        );
+
+
+        // TESTE 21
+
+        addTest(
+
+            "Dados do formulário preservados",
+
+            formPreserved
+
+        );
+
+
+        // TESTE 22
+
+        addTest(
+
+            "Envio real permanece bloqueado",
+
+            Boolean(
+
+                form?.querySelector(
+
+                    '[type="submit"]'
+
+                )?.disabled
+
+            )
+
+        );
+
+
+        // TESTE 23
+
+        addTest(
+
+            "Nenhuma rolagem horizontal",
+
+            document.documentElement.scrollWidth <=
+
+            document.documentElement.clientWidth + 1
+
+        );
+
+
+        // TESTE 24
+
+        addTest(
+
+            "Seções principais preservadas",
+
+            [
+
+                "inicio",
+
+                "sobre",
+
+                "servicos",
+
+                "equipe",
+
+                "frota",
+
+                "planos",
+
+                "galeria",
+
+                "orcamento",
+
+                "contato"
+
+            ].every(id =>
+
+                Boolean(document.getElementById(id))
+
+            )
+
+        );
+
+
+        // TESTE 25
+
+        addTest(
+
+            "Oito módulos de auditoria disponíveis",
+
+            auditModules.every(module =>
+
+                typeof window[module.command] ===
+
+                "function"
+
+            )
+
+        );
+
+
+        const approved = results.filter(
+
+            item => item.approved
+
+        ).length;
+
+
+        return {
+
+            approved,
+
+            total: results.length,
+
+            results
+
+        };
+
+    }
+
+
+    // ========================================
+    // 30.11 CENTRAL DE AUDITORIA COMPLETA
+    // ========================================
+
+    function auditServicosCompleto() {
+
+        if (running) {
+
+            console.warn(
+
+                "Uma auditoria já está em execução."
+
+            );
+
+            return null;
+
+        }
+
+        running = true;
+
+        const startedAt = performance.now();
+
+        const snapshot = captureFormState();
+
+        const moduleReports = [];
+
+        let formPreserved = false;
+
+        try {
+
+            console.group(
+
+                "GUARDA PATRULHA | " +
+
+                "CENTRAL DE AUDITORIA " + VERSION
+
+            );
+
+            console.log(
+
+                "Iniciando auditoria completa..."
+
+            );
+
+
+            // Executar os oito módulos
+
+            auditModules.forEach(module => {
+
+                console.groupCollapsed(module.name);
+
+                try {
+
+                    moduleReports.push(
+
+                        executeModule(module)
+
+                    );
+
+                } finally {
+
+                    console.groupEnd();
+
+                }
+
+            });
+
+
+            // Conferir dados digitados
+
+            formPreserved = compareFormState(snapshot);
+
+            if (!formPreserved && snapshot) {
+
+                console.warn(
+
+                    "Alteração detectada no formulário. " +
+
+                    "Restaurando os dados originais."
+
+                );
+
+                restoreFormState(snapshot);
+
+            }
+
+
+            // Executar os 25 testes complementares
+
+            const finalChecks = runFinalChecks(
+
+                formPreserved
+
+            );
+
+
+            // Consolidar resultados
+
+            const moduleApproved = moduleReports.reduce(
+
+                (sum, module) =>
+
+                    sum + module.aprovados,
+
+                0
+
+            );
+
+            const moduleTotal = moduleReports.reduce(
+
+                (sum, module) =>
+
+                    sum + module.total,
+
+                0
+
+            );
+
+            const approved =
+
+                moduleApproved + finalChecks.approved;
+
+            const total =
+
+                moduleTotal + finalChecks.total;
+
+            const approvedModules = moduleReports.filter(
+
+                module => module.resultado === "APROVADO"
+
+            ).length;
+
+            const allPassed =
+
+                approved === total &&
+
+                total === 188 &&
+
+                approvedModules === auditModules.length &&
+
+                finalChecks.approved === finalChecks.total;
+
+
+            // Registrar falhas
+
+            const failures = [];
+
+            moduleReports.forEach(module => {
+
+                if (module.resultado !== "APROVADO") {
+
+                    failures.push({
+
+                        modulo: module.modulo,
+
+                        problema: module.resultado,
+
+                        detalhes: module.falhas
+
+                    });
+
+                }
+
+            });
+
+            finalChecks.results.forEach(test => {
+
+                if (!test.approved) {
+
+                    failures.push({
+
+                        modulo: "Testes complementares",
+
+                        problema: test.teste,
+
+                        detalhes: test.detalhe
+
+                    });
+
+                }
+
+            });
+
+
+            // Criar relatório
+
+            lastReport = {
+
+                version: VERSION,
+
+                date: new Date().toISOString(),
+
+                width:
+
+                    document.documentElement.clientWidth,
+
+                height:
+
+                    document.documentElement.clientHeight,
+
+                approved,
+
+                total,
+
+                approvedModules,
+
+                totalModules: auditModules.length,
+
+                formPreserved,
+
+                success: allPassed,
+
+                duration: Math.round(
+
+                    performance.now() - startedAt
+
+                ),
+
+                modules: moduleReports,
+
+                finalChecks,
+
+                failures
+
+            };
+
+
+            // Exibir relatório consolidado
+
+            console.log(
+
+                "===================================="
+
+            );
+
+            console.log(
+
+                "RELATÓRIO CONSOLIDADO"
+
+            );
+
+            console.table(
+
+                moduleReports.map(module => ({
+
+                    modulo: module.modulo,
+
+                    testes:
+
+                        module.aprovados + "/" +
+
+                        module.total,
+
+                    resultado: module.resultado
+
+                }))
+
+            );
+
+
+            console.groupCollapsed(
+
+                "25 testes complementares"
+
+            );
+
+            console.table(
+
+                finalChecks.results.map(test => ({
+
+                    teste: test.teste,
+
+                    resultado: test.approved
+
+                        ? "APROVADO"
+
+                        : "REVISAR"
+
+                }))
+
+            );
+
+            console.groupEnd();
+
+
+            console.log(
+
+                "Auditorias anteriores:",
+
+                moduleApproved + "/" + moduleTotal
+
+            );
+
+            console.log(
+
+                "Testes complementares:",
+
+                finalChecks.approved + "/" +
+
+                finalChecks.total
+
+            );
+
+            console.log(
+
+                "Módulos aprovados:",
+
+                approvedModules + "/" +
+
+                auditModules.length
+
+            );
+
+            console.log(
+
+                "Resultado final:",
+
+                approved + "/" + total
+
+            );
+
+            console.log(
+
+                "Resolução:",
+
+                lastReport.width + " x " +
+
+                lastReport.height
+
+            );
+
+            console.log(
+
+                "Tempo de execução:",
+
+                lastReport.duration + "ms"
+
+            );
+
+
+            if (allPassed) {
+
+                console.log(
+
+                    "TODOS OS TESTES APROVADOS!"
+
+                );
+
+                console.log(
+
+                    "Cards premium preservados!"
+
+                );
+
+                console.log(
+
+                    "Integração com orçamento aprovada!"
+
+                );
+
+            } else {
+
+                console.warn(
+
+                    "Existem testes que precisam de revisão."
+
+                );
+
+                console.table(failures);
+
+            }
+
+            return lastReport;
+
+        } catch (error) {
+
+            console.error(
+
+                "Erro na central de auditoria:",
+
+                error
+
+            );
+
+            if (snapshot && !compareFormState(snapshot)) {
+
+                restoreFormState(snapshot);
+
+            }
+
+            lastReport = {
+
+                version: VERSION,
+
+                success: false,
+
+                error: error.message
+
+            };
+
+            return lastReport;
+
+        } finally {
+
+            running = false;
+
+            console.groupEnd();
+
+        }
+
+    }
+
+
+    // ========================================
+    // 30.12 CONSULTAR ÚLTIMO RELATÓRIO
+    // ========================================
+
+    function relatorioServicos() {
+
+        if (!lastReport) {
+
+            console.warn(
+
+                "Execute auditServicosCompleto() primeiro."
+
+            );
+
+            return null;
+
+        }
+
+        console.log(
+
+            "Último relatório dos serviços:",
+
+            lastReport
+
+        );
+
+        return lastReport;
+
+    }
+
+
+    // ========================================
+    // 30.13 CONSULTAR SOMENTE FALHAS
+    // ========================================
+
+    function diagnosticoServicos() {
+
+        if (!lastReport) {
+
+            console.warn(
+
+                "Execute auditServicosCompleto() primeiro."
+
+            );
+
+            return null;
+
+        }
+
+        if (lastReport.error) {
+
+            console.error(lastReport.error);
+
+            return lastReport;
+
+        }
+
+        if (lastReport.failures.length === 0) {
+
+            console.log(
+
+                "Nenhuma falha encontrada!"
+
+            );
+
+        } else {
+
+            console.table(lastReport.failures);
+
+        }
+
+        return lastReport.failures;
+
+    }
+
+
+    // ========================================
+    // 30.14 TESTAR ESTRUTURA ISOLADAMENTE
+    // ========================================
+
+    function auditIntegridadeServicos() {
+
+        const snapshot = captureFormState();
+
+        const report = runFinalChecks(
+
+            compareFormState(snapshot)
+
+        );
+
+        console.group(
+
+            "GUARDA PATRULHA | Integridade dos serviços"
+
+        );
+
+        console.table(
+
+            report.results.map(test => ({
+
+                teste: test.teste,
+
+                resultado: test.approved
+
+                    ? "APROVADO"
+
+                    : "REVISAR"
+
+            }))
+
+        );
+
+        console.log(
+
+            "Resultado da integridade:",
+
+            report.approved + "/" + report.total
+
+        );
+
+        console.groupEnd();
+
+        return report;
+
+    }
+
+
+    // ========================================
+    // 30.15 INICIALIZAÇÃO
+    // ========================================
+
+    function initFinalAudit() {
+
+        if (initialized) return;
+
+        initialized = true;
+
+        window.auditServicosCompleto =
+
+            auditServicosCompleto;
+
+        window.relatorioServicos =
+
+            relatorioServicos;
+
+        window.diagnosticoServicos =
+
+            diagnosticoServicos;
+
+        window.auditIntegridadeServicos =
+
+            auditIntegridadeServicos;
+
+
+        console.log(
+
+            "GUARDA PATRULHA | Auditoria final " +
+
+            VERSION
+
+        );
+
+        console.log(
+
+            "Central de auditoria inicializada!"
+
+        );
+
+        console.log(
+
+            "Comando disponível: auditServicosCompleto()"
+
+        );
+
+        console.log(
+
+            "188 testes disponíveis."
+
+        );
+
+    }
+
+
+    // ========================================
+    // 30.16 CARREGAMENTO SEGURO
+    // ========================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initFinalAudit,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initFinalAudit();
+
+    }
+
+})();
+
+
+// ============================================
+// FIM DA CENTRAL DE AUDITORIA DOS SERVIÇOS
+// GUARDA PATRULHA | Versão 1.7.7
+// ============================================
 
         
  

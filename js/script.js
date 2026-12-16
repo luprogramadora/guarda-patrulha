@@ -1,7 +1,7 @@
 
 // ========================================
 // GUARDA PATRULHA
-// Versão 1.7.7
+// Versão 1.8.1
 // Correção estrutural e auditoria visual
 // ========================================
 
@@ -9,7 +9,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("GUARDA PATRULHA | Versão 1.7.7");
+    console.log("GUARDA PATRULHA | Versão 1.8.1");
 
     // ====================================
     // 01. ELEMENTOS DO CABEÇALHO
